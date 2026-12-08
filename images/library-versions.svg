@@ -1,0 +1,455 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1126" height="884" viewBox="0 0 1126 884" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<circle cx="225" cy="28" r="5" fill="#8c959f"/>
+<text x="225" y="50" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">0.82</text>
+<text x="225" y="67" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">25 Oct 2000</text>
+<circle cx="343" cy="28" r="5" fill="#8c959f"/>
+<text x="343" y="50" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">0.831 / 0.832</text>
+<text x="343" y="67" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">1-14 Dec 2000</text>
+<circle cx="461" cy="28" r="5" fill="#8c959f"/>
+<text x="461" y="50" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">0.84</text>
+<text x="461" y="67" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">19 Dec 2000</text>
+<circle cx="579" cy="28" r="5" fill="#8c959f"/>
+<text x="579" y="50" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">0.85 beta</text>
+<text x="579" y="67" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">12 Feb 2001</text>
+<circle cx="697" cy="28" r="5" fill="#8c959f"/>
+<text x="697" y="50" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">0.85</text>
+<text x="697" y="67" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">12 Mar 2001</text>
+<circle cx="815" cy="28" r="5" fill="#bf8700"/>
+<text x="815" y="50" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">May 2001</text>
+<text x="815" y="67" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">in SI-XL, IS3</text>
+<circle cx="933" cy="28" r="5" fill="#1a7f37"/>
+<text x="933" y="50" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">0.86.2</text>
+<text x="933" y="67" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">14 Jun 2001</text>
+<circle cx="1051" cy="28" r="5" fill="#1a7f37"/>
+<text x="1051" y="50" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">Release 2</text>
+<text x="1051" y="67" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">19 Dec 2001</text>
+<text x="16" y="98" font-size="11" font-weight="700" fill="#59636e" text-anchor="start">TOOLS</text>
+<line x1="16" y1="104" x2="1110" y2="104" stroke="#d1d9e0"/>
+<text x="20" y="123" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">mgcc</text>
+<rect x="169" y="108" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="225" y="123" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">egcs</text>
+<rect x="287" y="108" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="343" y="123" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">egcs</text>
+<rect x="405" y="108" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="461" y="123" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">egcs</text>
+<rect x="523" y="108" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="123" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">gcc 2.95.2</text>
+<rect x="641" y="108" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="697" y="123" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">gcc 2.95.2</text>
+<rect x="759" y="108" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="815" y="123" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.95.2 ?</text>
+<rect x="877" y="108" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="123" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">gcc 2.95.3</text>
+<rect x="995" y="108" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="1051" y="123" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">gcc 2.95.3</text>
+<text x="20" y="149" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">llama</text>
+<rect x="169" y="134" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="225" y="149" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.59</text>
+<rect x="287" y="134" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="343" y="149" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.6.4</text>
+<rect x="405" y="134" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="461" y="149" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.6.8</text>
+<rect x="523" y="134" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="149" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.74</text>
+<rect x="641" y="134" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="697" y="149" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="759" y="134" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="149" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="134" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="149" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.80</text>
+<rect x="995" y="134" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="149" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.84</text>
+<text x="20" y="175" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">vmld</text>
+<rect x="169" y="160" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="175" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="160" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="175" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="160" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="175" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="160" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="175" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.9.10</text>
+<rect x="641" y="160" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="697" y="175" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="759" y="160" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="175" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="160" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="175" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.9.14</text>
+<rect x="995" y="160" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="175" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.9.15</text>
+<text x="16" y="202" font-size="11" font-weight="700" fill="#59636e" text-anchor="start">RUNTIME</text>
+<line x1="16" y1="208" x2="1110" y2="208" stroke="#d1d9e0"/>
+<text x="20" y="227" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">newlib 1.7.0</text>
+<rect x="169" y="212" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="227" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="212" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="343" y="227" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">file fix</text>
+<rect x="405" y="212" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="227" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="212" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="227" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">nuon 10</text>
+<rect x="641" y="212" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="697" y="227" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">nuon 11</text>
+<rect x="759" y="212" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="227" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="212" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="227" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">nuon 12</text>
+<rect x="995" y="212" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="227" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">nuon 13</text>
+<text x="20" y="253" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libgcc</text>
+<rect x="169" y="238" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="253" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="238" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="253" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="238" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="253" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="238" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="253" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.95.2</text>
+<rect x="641" y="238" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="697" y="253" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">2.95.2</text>
+<rect x="759" y="238" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="815" y="253" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.95.2 sjlj</text>
+<rect x="877" y="238" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="933" y="253" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">2.95.2 sjlj</text>
+<rect x="995" y="238" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="253" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.95.3 dwarf</text>
+<text x="20" y="279" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">crt0 (crtcore)</text>
+<rect x="169" y="264" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="279" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="264" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="343" y="279" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">comm fix</text>
+<rect x="405" y="264" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="461" y="279" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">nuon57 fix</text>
+<rect x="523" y="264" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="579" y="279" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="641" y="264" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="697" y="279" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">CVS tags</text>
+<rect x="759" y="264" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="815" y="279" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.24</text>
+<rect x="877" y="264" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="933" y="279" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">1.24</text>
+<rect x="995" y="264" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="279" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.27</text>
+<text x="20" y="305" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">crt0 (c_patches)</text>
+<rect x="169" y="290" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="305" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="290" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="305" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="290" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="305" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="290" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="579" y="305" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="641" y="290" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="697" y="305" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="759" y="290" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="815" y="305" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.12.2.5</text>
+<rect x="877" y="290" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="305" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.14</text>
+<rect x="995" y="290" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="305" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.21</text>
+<text x="20" y="331" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">crt0 (patch.s)</text>
+<rect x="169" y="316" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="331" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="316" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="331" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="316" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="331" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="316" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="579" y="331" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="641" y="316" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="697" y="331" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="759" y="316" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="815" y="331" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.24.2.6</text>
+<rect x="877" y="316" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="331" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.31</text>
+<rect x="995" y="316" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="331" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.43</text>
+<text x="16" y="358" font-size="11" font-weight="700" fill="#59636e" text-anchor="start">LIBRARIES</text>
+<line x1="16" y1="364" x2="1110" y2="364" stroke="#d1d9e0"/>
+<text x="20" y="383" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libmutil</text>
+<rect x="169" y="368" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="225" y="383" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">changed</text>
+<rect x="287" y="368" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="383" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="368" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="461" y="383" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.27</text>
+<rect x="523" y="368" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="383" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.29</text>
+<rect x="641" y="368" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="697" y="383" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">1.29</text>
+<rect x="759" y="368" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="383" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="368" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="383" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.31</text>
+<rect x="995" y="368" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="1051" y="383" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">1.31</text>
+<text x="20" y="409" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libmml2d</text>
+<rect x="169" y="394" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="225" y="409" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">for mGL</text>
+<rect x="287" y="394" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="343" y="409" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.21</text>
+<rect x="405" y="394" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="461" y="409" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.22</text>
+<rect x="523" y="394" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="409" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.23</text>
+<rect x="641" y="394" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="697" y="409" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.24</text>
+<rect x="759" y="394" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="409" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="394" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="933" y="409" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">2.24</text>
+<rect x="995" y="394" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="409" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.28</text>
+<text x="20" y="435" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libmml3d</text>
+<rect x="169" y="420" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="435" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="420" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="435" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="420" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="461" y="435" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.09</text>
+<rect x="523" y="420" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="579" y="435" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">1.09</text>
+<rect x="641" y="420" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="697" y="435" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">1.09</text>
+<rect x="759" y="420" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="435" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="420" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="933" y="435" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">1.09</text>
+<rect x="995" y="420" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="435" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.10</text>
+<text x="20" y="461" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libmltxt</text>
+<rect x="169" y="446" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="225" y="461" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">for mGL</text>
+<rect x="287" y="446" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="343" y="461" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">2.4</text>
+<rect x="405" y="446" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="461" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="446" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="579" y="461" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">2.4</text>
+<rect x="641" y="446" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="697" y="461" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">2.4</text>
+<rect x="759" y="446" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="461" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="446" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="933" y="461" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">2.4</text>
+<rect x="995" y="446" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="1051" y="461" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">2.4</text>
+<text x="20" y="487" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libmgl</text>
+<rect x="169" y="472" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="225" y="487" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">major</text>
+<rect x="287" y="472" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="343" y="487" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">.83</text>
+<rect x="405" y="472" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="461" y="487" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">.84</text>
+<rect x="523" y="472" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="579" y="487" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">.84</text>
+<rect x="641" y="472" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="697" y="487" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">.84</text>
+<rect x="759" y="472" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="487" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="472" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="487" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">.86</text>
+<rect x="995" y="472" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="487" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">.87</text>
+<text x="20" y="513" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libm3dl</text>
+<rect x="169" y="498" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="513" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="498" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="513" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="498" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="461" y="513" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">3.05</text>
+<rect x="523" y="498" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="579" y="513" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">3.05</text>
+<rect x="641" y="498" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="697" y="513" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">3.05</text>
+<rect x="759" y="498" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="815" y="513" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">3.05</text>
+<rect x="877" y="498" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="933" y="513" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">3.05</text>
+<rect x="995" y="498" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="1051" y="513" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">3.05</text>
+<text x="20" y="539" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libnise</text>
+<rect x="169" y="524" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="539" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="524" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="539" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="524" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="461" y="539" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.51</text>
+<rect x="523" y="524" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="579" y="539" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">1.51</text>
+<rect x="641" y="524" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="697" y="539" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.52</text>
+<rect x="759" y="524" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="815" y="539" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.54</text>
+<rect x="877" y="524" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="539" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.52</text>
+<rect x="995" y="524" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="539" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.552</text>
+<text x="20" y="565" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">librombios</text>
+<rect x="169" y="550" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="565" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="550" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="343" y="565" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">r15 fix</text>
+<rect x="405" y="550" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="565" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="550" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="565" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.03.15</text>
+<rect x="641" y="550" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="697" y="565" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.03.16</text>
+<rect x="759" y="550" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="565" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="550" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="565" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.04.00.86</text>
+<rect x="995" y="550" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="565" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">3.0.0.88</text>
+<text x="20" y="591" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libpe</text>
+<rect x="169" y="576" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="591" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="576" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="343" y="591" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">r15 fix</text>
+<rect x="405" y="576" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="591" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="576" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="579" y="591" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="641" y="576" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="697" y="591" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">HostPutString</text>
+<rect x="759" y="576" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="591" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="576" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="591" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.04.00.86</text>
+<rect x="995" y="576" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="591" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">3.0.0.88</text>
+<text x="20" y="617" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libjpeg</text>
+<rect x="169" y="602" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="617" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="602" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="617" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="602" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="617" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="602" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="617" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">6a</text>
+<rect x="641" y="602" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="697" y="617" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">6a</text>
+<rect x="759" y="602" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="617" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="602" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="933" y="617" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">6a</text>
+<rect x="995" y="602" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="1051" y="617" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">6a</text>
+<text x="20" y="643" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libsynth</text>
+<rect x="169" y="628" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="643" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="628" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="643" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="628" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="643" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="628" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="643" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.4</text>
+<rect x="641" y="628" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="697" y="643" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">1.4</text>
+<rect x="759" y="628" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="643" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="628" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="933" y="643" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">1.4</text>
+<rect x="995" y="628" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="643" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">1.43</text>
+<text x="20" y="669" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">Impulse / AGL</text>
+<rect x="169" y="654" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="225" y="669" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">new</text>
+<rect x="287" y="654" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="669" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="654" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="669" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="654" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="669" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">glyph cache</text>
+<rect x="641" y="654" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="697" y="669" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="759" y="654" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="669" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="654" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="669" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">AlphaMask 2.2</text>
+<rect x="995" y="654" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="669" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">AGL 1.15</text>
+<text x="20" y="695" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libmovie</text>
+<rect x="169" y="680" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="695" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="680" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="695" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="680" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="695" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="680" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="579" y="695" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="641" y="680" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="697" y="695" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">updated</text>
+<rect x="759" y="680" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="815" y="695" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="877" y="680" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="695" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">yes</text>
+<rect x="995" y="680" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="1051" y="695" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">yes</text>
+<text x="20" y="721" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libsprite</text>
+<rect x="169" y="706" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="225" y="721" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<rect x="287" y="706" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="343" y="721" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<rect x="405" y="706" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="461" y="721" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<rect x="523" y="706" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="579" y="721" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<rect x="641" y="706" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="697" y="721" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<rect x="759" y="706" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="815" y="721" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<rect x="877" y="706" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="933" y="721" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<rect x="995" y="706" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="1051" y="721" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">new</text>
+<text x="20" y="747" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">libbios</text>
+<rect x="169" y="732" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="747" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="732" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="343" y="747" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">r15 fix</text>
+<rect x="405" y="732" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="747" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="732" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="579" y="747" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">removed</text>
+<rect x="641" y="732" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="697" y="747" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<rect x="759" y="732" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="815" y="747" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<rect x="877" y="732" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="933" y="747" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<rect x="995" y="732" width="112" height="22" rx="4" fill="#f6f8fa"/>
+<text x="1051" y="747" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">–</text>
+<text x="16" y="774" font-size="11" font-weight="700" fill="#59636e" text-anchor="start">HEADERS</text>
+<line x1="16" y1="780" x2="1110" y2="780" stroke="#d1d9e0"/>
+<text x="20" y="799" font-size="12" font-weight="600" fill="#1f2328" text-anchor="start">VidDisplay</text>
+<rect x="169" y="784" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="225" y="799" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="287" y="784" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="343" y="799" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="405" y="784" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="461" y="799" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="523" y="784" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="579" y="799" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="641" y="784" width="112" height="22" rx="4" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="697" y="799" font-size="11" font-weight="normal" fill="#afb8c1" text-anchor="middle">?</text>
+<rect x="759" y="784" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="815" y="799" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">36 bytes</text>
+<rect x="877" y="784" width="112" height="22" rx="4" fill="#cfe4ff"/>
+<text x="933" y="799" font-size="11" font-weight="600" fill="#1f2328" text-anchor="middle">40 bytes</text>
+<rect x="995" y="784" width="112" height="22" rx="4" fill="#eef2f6"/>
+<text x="1051" y="799" font-size="11" font-weight="normal" fill="#59636e" text-anchor="middle">40 bytes</text>
+<rect x="16" y="819" width="22" height="14" rx="3" fill="#cfe4ff"/>
+<text x="44" y="830" font-size="11" font-weight="normal" fill="#59636e" text-anchor="start">first seen, new or changed</text>
+<rect x="248" y="819" width="22" height="14" rx="3" fill="#eef2f6"/>
+<text x="276" y="830" font-size="11" font-weight="normal" fill="#59636e" text-anchor="start">same as before</text>
+<rect x="396" y="819" width="22" height="14" rx="3" fill="none" stroke="#d1d9e0" stroke-dasharray="3 3"/>
+<text x="424" y="830" font-size="11" font-weight="normal" fill="#59636e" text-anchor="start">not known</text>
+<circle cx="520" cy="826" r="5" fill="#1a7f37"/>
+<text x="537" y="830" font-size="11" font-weight="normal" fill="#59636e" text-anchor="start">we have a copy</text>
+<circle cx="668" cy="826" r="5" fill="#bf8700"/>
+<text x="685" y="830" font-size="11" font-weight="normal" fill="#59636e" text-anchor="start">seen only inside games</text>
+<circle cx="872" cy="826" r="5" fill="#8c959f"/>
+<text x="889" y="830" font-size="11" font-weight="normal" fill="#59636e" text-anchor="start">known from VM Labs&#x27; notes</text>
+</svg>

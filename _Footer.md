@@ -1,0 +1,1 @@
+Facts here come from VM Labs' release notes, the SDK files and the games themselves; inferences are marked as such. Corrections and copies of missing SDKs are welcome as [issues](https://github.com/jim-edwards/nuon-sdk-decomp/issues).

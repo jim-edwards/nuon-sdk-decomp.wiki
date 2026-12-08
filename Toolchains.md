@@ -1,0 +1,155 @@
+# Toolchains
+
+Every NUON SDK shipped VM Labs' own port of GNU C (`mgcc`, `mg++`), their
+assembler `llama`, and their linker `vmld` (driven by `collect2` from 0.85
+beta on). Matching a library or game byte for byte needs the exact
+compiler that built it, so this page tracks every build we know of and how
+to tell their output apart.
+
+## Compiler lineage
+
+```mermaid
+flowchart TD
+    egcs["<b>egcs-based mgcc</b><br/>1998? to SDK 0.84 (Dec 2000)<br/><i>no copy</i>"]
+    g952["<b>gcc 2.95.2 mgcc</b><br/>SDK 0.85 beta and 0.85<br/>(Feb to Mar 2001)<br/><i>no copy</i>"]
+    may["<b>May 2001 build</b><br/>built the C library and NISE<br/>in Space Invaders XL and Iron Soldier 3<br/><i>no copy: emulated</i>"]
+    lin["<b>gcc 2.95.3, Linux</b><br/>cc1 of 28 Mar 2001<br/>SDK 0.86.2"]
+    win1["<b>gcc 2.95.3, Windows</b><br/>cc1 of 29 Mar 2001<br/>SDK 0.86.2"]
+    win2["<b>gcc 2.95.3, Windows</b><br/>cc1 of 13 Aug 2001<br/>Release 2"]
+    dev["<b>Game developers' compiler</b><br/>Space Invaders XL's and Iron Soldier 3's own code<br/><i>no copy</i>"]
+    egcs --> g952
+    g952 -. probably .-> may
+    g952 --> lin
+    g952 --> win1
+    win1 --> win2
+    egcs -. looks like .-> dev
+
+    classDef have fill:#dafbe1,stroke:#1a7f37,color:#1f2328
+    classDef missing fill:#fff8c5,stroke:#bf8700,color:#1f2328
+    class lin,win1,win2 have
+    class egcs,g952,may,dev missing
+```
+
+Green: we have it. Yellow: known only from documents or from code it
+generated.
+
+## The builds we have
+
+| Build | `cc1` built | Base | Host | Ships in | llama | vmld |
+|---|---|---|---|---|---|---|
+| 0.86.2 Linux | 28 Mar 2001, 16:03 | gcc 2.95.3 | Linux (compiled with egcs 1.1.2) | 0.86.2; cubanismo/nuon-sdk `bin/linux` | 2.80 (5 Jun 2001) | 2.9.14 |
+| 0.86.2 Windows | 29 Mar 2001, 00:05 | gcc 2.95.3 | Windows (MinGW) | 0.86.2 `bin/windows` | 2.80 | 2.9.14 |
+| Release 2 Windows | 13 Aug 2001, 20:29 | gcc 2.95.3 | Windows (MinGW) | Release 2; cubanismo/nuon-sdk `bin/win32` | 2.84 (20 Sep 2001) | 2.9.15 |
+
+The date is the `; compiler version` line every compiler writes at the top
+of its assembly output. The two March builds have the same 126 named
+instruction patterns; the August build's machine description has 123 (the
+`movti` patterns are gone), and code it generates differs in places.
+
+nuon-sdk-decomp calls the first "linux" and the last "win32", and runs
+Windows builds under Wine.
+
+## Telling compilers apart
+
+What each compiler's code looks like. These are the traits we use to
+decide which compiler built a library or a game.
+
+| Trait | egcs `mgcc` (≤ 0.84) | May 2001 build | 0.86.2 (Mar 2001) | Release 2 (Aug 2001) | Game developers' |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Shift folded into a logical op (`or r1,>>#-16,r10`) | no ¹ | **no** | yes | yes | ? |
+| Shift folded into an add (`add r13,>>#-2,r10`) | no ¹ | yes | yes | yes | no |
+| Calls through a register (`mv_s #_f,r8` / `jsr (r8)`) | yes ¹ ² | no | no | no | ? |
+| `nop` between `ld_v (r31),v7` and `rts` in leaf functions | ? | **yes** | no | no | ? |
+| Signed 16-bit load | ? | `ld_s (rA),rA` + `and #$ffff0000` | `ld_w` | `ld_w` | ? |
+| Saves `rz` in functions that call nothing | ? | no | no | no | **yes** |
+| Frame pointer move packed with the register save | ? | yes | yes | yes | **no** |
+| C++ exceptions (as libgcc was built) | ? | setjmp | setjmp | DWARF 2 | ? |
+
+¹ From Release 2's `doc/html/compiler.html`: the gcc-based compiler is the
+one that "combines shifts and logical operations (and adds) into one
+instruction" and "doesn't always put function addresses into registers".
+² Seen in libm3dl 3.05's C members, compiled in 2000.
+
+Beyond these, the May 2001 build allocates registers differently, lays
+out some stack frames more tightly (`vfprintf`'s by 32 bytes), fills
+branch delay slots from the fall-through path where ours fills them from
+the target, and emits C++ destructors differently.
+
+### The May 2001 compiler
+
+We have no copy, but we can come close. nuon-sdk-decomp emulates it with
+two tools:
+
+```mermaid
+flowchart LR
+    c["C source"] --> cc1["cc1 of 28 Mar 2001<br/>patched by <b>nuon-ccpatch.py</b><br/>(no *iorshft_li pattern)"]
+    cc1 --> s["assembly"] --> fix["<b>fixup-may2001.py</b><br/>nop before rts,<br/>ld_w → ld_s + and"]
+    fix --> llama["llama 2.80"] --> o["object, compared<br/>with the game's"]
+```
+
+- `tools/nuon-ccpatch.py` makes a copy of the SDK whose `cc1` and
+  `cc1plus` never match chosen instruction patterns. `cc1` keeps the names
+  of its patterns (`-dp` prints them); the tool finds `recog`'s return of
+  each one and sends it to `recog`'s failure path instead. Without
+  `*iorshft_li` the compiler shifts and then ors, and schedules the code
+  around them the way the May 2001 compiler did.
+- `tools/fixup-may2001.py` edits the compiler's assembly: a `nop` before
+  `rts` in leaf functions, and signed halfword loads as a word load into
+  the address register masked into the destination, copying the address
+  first if it's needed afterwards.
+
+With both, the games' `findfp`, `fflush`, `fwalk` and 44 of NISE 1.54's 46
+functions come out byte for byte. What's left (register allocation, frame
+layout, delay slots) needs the real compiler.
+
+Why "probably gcc 2.95.2": that compiler arrived in 0.85 beta and was
+replaced by 2.95.3 in 0.86; the games' `crt0` is from a CVS branch off the
+0.85 line; and their C++ runtime has gcc 2.95.2's `exception.cc`, which
+passes a destructor the adjusted object pointer where 2.95.3's passes the
+original.
+
+### The game developers' compiler
+
+Space Invaders XL's own C++ (22 files, built on Windows) and Iron Soldier
+3's game code save `rz` even in functions that call nothing, write the
+frame-pointer move as a separate instruction, and don't fold shifts into
+adds. None of our compilers does any of these, with any options we tried.
+The missing shift folding suggests the egcs-based compiler. But Space
+Invaders XL's own build of libmutil's `vidset.c` matches the August 2001
+Windows compiler (with the May 2001 fixups), so the C and the C++ may
+have come from different builds.
+
+## llama, the assembler
+
+| Version | Built | SDK | Notes |
+|---|---|---|---|
+| 2.03 | 1998 | Merlin SDK (2 Nov 1998) | `.binclude` paths fixed |
+| 2.59 | 2000 | 0.82 | |
+| 2.6.4 | 2000 | 0.832 | |
+| 2.6.8 | 2000 | 0.84 | first to pick the short `#n,<>#m,rk` forms of logical ops, and `#n,>>#-m` for add and sub |
+| 2.69 to 2.73 | 2001 | | `sub #N` for `add #-N`; `mvr`/`st_io` interchange |
+| 2.74 | 2001 | 0.85 beta | aligned common symbols |
+| ? | 2001 | May 2001 build | encodes `dec rc0` together with `addr #0,rx` |
+| 2.80 | 5 Jun 2001 | 0.86.2 | no more spurious "no effect" warnings |
+| 2.84 | 20 Sep 2001 | Release 2 (and its libraries) | `breakpoint` and `halt` don't warn |
+
+libm3dl 3.05's assembly was built with a llama older than 2.6.8: our llama
+shrinks operands it left long. nuon-sdk-decomp's `nuon-asmsrc.py --verify`
+writes such instructions as raw words.
+
+## vmld and collect2, the linker
+
+| Version | SDK | Notes |
+|---|---|---|
+| 2.9.10 | 0.85 beta | `libfoo.a` on the command line works like `-lfoo`; aligned common symbols for llama 2.74; `collect2` added |
+| 2.9.14 | 0.86.2 | |
+| 2.9.15 | Release 2 | |
+
+## Our own toolchain
+
+[nuon-llvm](https://github.com/jim-edwards/nuon-llvm) is an open
+LLVM-based toolchain (clang, an assembler, a linker, and replacements for
+the SDK's tools). nuon-sdk-decomp uses its `llvm-mc` and `llvm-objdump`
+to assemble and disassemble, and its `nuon-ld` to relink the games, but
+rebuilds libraries with VM Labs' own compilers, since only they reproduce
+the original bytes.
