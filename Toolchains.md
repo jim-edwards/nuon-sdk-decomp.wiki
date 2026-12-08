@@ -39,7 +39,7 @@ generated.
 |---|---|---|---|---|---|---|
 | 0.86.2 Linux | 28 Mar 2001, 16:03 | gcc 2.95.3 | Linux (compiled with egcs 1.1.2) | 0.86.2; cubanismo/nuon-sdk `bin/linux` | 2.80 (5 Jun 2001) | 2.9.14 |
 | 0.86.2 Windows | 29 Mar 2001, 00:05 | gcc 2.95.3 | Windows (MinGW) | 0.86.2 `bin/windows` | 2.80 | 2.9.14 |
-| Release 2 Windows | 13 Aug 2001, 20:29 | gcc 2.95.3 | Windows (MinGW) | Release 2; cubanismo/nuon-sdk `bin/win32` | 2.84 (20 Sep 2001) | 2.9.15 |
+| Release 1 and 2 Windows | 13 Aug 2001, 20:29 | gcc 2.95.3 | Windows (MinGW) | Release 1 (with llama 2.83); Release 2; cubanismo/nuon-sdk `bin/win32` | 2.83 (31 Aug 2001) in Release 1, 2.84 (20 Sep 2001) in Release 2 | 2.9.15 |
 
 The date is the `; compiler version` line every compiler writes at the top
 of its assembly output. The two March builds have the same 126 named
@@ -131,6 +131,7 @@ have come from different builds.
 | 2.74 | 2001 | 0.85 beta | aligned common symbols |
 | ? | 2001 | May 2001 build | encodes `dec rc0` together with `addr #0,rx` |
 | 2.80 | 5 Jun 2001 | 0.86.2 | no more spurious "no effect" warnings |
+| 2.83 | 31 Aug 2001 | Release 1 (and its libraries) | |
 | 2.84 | 20 Sep 2001 | Release 2 (and its libraries) | `breakpoint` and `halt` don't warn |
 
 libm3dl 3.05's assembly was built with a llama older than 2.6.8: our llama
@@ -143,7 +144,7 @@ writes such instructions as raw words.
 |---|---|---|
 | 2.9.10 | 0.85 beta | `libfoo.a` on the command line works like `-lfoo`; aligned common symbols for llama 2.74; `collect2` added |
 | 2.9.14 | 0.86.2 | |
-| 2.9.15 | Release 2 | |
+| 2.9.15 | Release 1, Release 2 | |
 
 ## Our own toolchain
 

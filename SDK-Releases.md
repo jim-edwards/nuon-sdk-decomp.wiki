@@ -1,9 +1,9 @@
 # SDK releases
 
-Every NUON SDK release we know of, oldest first. Only **0.86.2** and
-**Release 2** survive as complete copies; the others are known from VM
-Labs' release notes (which both surviving SDKs carry in `doc/html`) and from
-the games built with them.
+Every NUON SDK release we know of, oldest first. Three survive as complete
+copies: **0.86.2**, **Release 1** and **Release 2**; the others are known
+from VM Labs' release notes (which the surviving SDKs carry in `doc/html`)
+and from the games built with them.
 
 ## Timeline
 
@@ -27,12 +27,12 @@ gantt
     May 2001 build (in games)      :crit, milestone, 2001-05-18, 0d
     0.86.2 (have it)               :active, milestone, 2001-06-14, 0d
     section Public
+    Release 1 (have it)            :active, milestone, 2001-10-29, 0d
     Release 2 (have it)            :active, milestone, 2001-12-19, 0d
 ```
 
-Release 1 isn't on the chart: all we know is that it came before
-Release 2. 0.80 and 0.86 aren't either, for want of dates, nor the
-community's 2023 repackaging.
+0.80 and 0.86 aren't on the chart, for want of dates, nor the community's
+2023 repackaging.
 
 ## At a glance
 
@@ -50,7 +50,7 @@ community's 2023 repackaging.
 | May 2001 build | May 2001 | ? | inside games | gcc 2.95.2 (inferred) | ? | `crtcore` 1.24, `c_patches` 1.12.2.5, NISE 1.54; see [Games](Games) |
 | 0.86 | Mar to Jun 2001 | internal | — | **gcc 2.95.3** | ? | named in 0.86.2's notes as the release that moved to MGCC 2.95.3 |
 | **0.86.2** | 14 Jun 2001 | internal ("developer SDK") | **yes** | gcc 2.95.3 (`cc1` of 28 and 29 Mar 2001) | 2.80 | `VidDisplay` grows to 40 bytes; Puffin 5 beta; Linux and Windows hosts |
-| Release 1 | 2001 | public | — | ? | ? | known only from Release 2's readme |
+| **Release 1** | 29 Oct 2001 | public | **yes** | gcc 2.95.3 (`cc1` of 13 Aug 2001) | 2.83 | the first public SDK; Windows; CreateNuonCD 1.06; librombios 3.0.0.87, mml2d 2.27 |
 | **Release 2** | 19 Dec 2001 | public | **yes** | gcc 2.95.3 (`cc1` of 13 Aug 2001) | 2.84 | Windows 2000 only; Samsung DVD-N501 firmware 51+; `libsprite`; AGL replaces Impulse |
 
 The compiler column for 0.82 to 0.84 is inferred: 0.85 beta's notes
@@ -141,18 +141,37 @@ This is the SDK in the "Offical SDK" folder of `NUON_Tech_Data.zip`
 Note that the `lib` folder's `libio.a` and `libiostream.a` were damaged by
 a line-ending conversion, in the installers too.
 
-### Release 1 (2001)
+### Release 1 (29 October 2001)
 
-The first public SDK. No copy has turned up; Release 2's readme lists
-what changed since it, which tells us Release 1 had an older llama than
-2.84, librombios and libpe older than 3.0.0.88, libmml2d older than 2.28
-(still with lines and ovals), no sprite library, and a CreateNuonCD older
-than 1.08.
+The first public SDK: "This is the first public release of the NUON SDK.
+We wanted to release it as quickly as possible." Like Release 2 it is for
+Windows and the Samsung DVD-N501. It turned up as `NUON_SDK.exe`, an
+InstallShield 6 installer built on 29 October 2001 (sha256 `af4a7a69…`);
+nuon-sdk-decomp's `tools/nuon-isx.py` unpacks it without running it.
+
+Release 2 changed less than its readme suggests:
+
+- **The same compilers:** `cc1.exe` and `cc1plus.exe` are the 13 August
+  2001 build, byte for byte, and `vmld` is the same 2.9.15.
+- **The same runtime:** `libc`, `libm`, `libgcc`, `libio`, `libiostream`,
+  `libstdc++`, `libm3dl` and all five start-up objects are the same files
+  in both.
+- **llama 2.83** (31 August 2001) instead of 2.84, and CreateNuonCD 1.06
+  instead of 1.08.
+- **Fifteen libraries** that Release 2 reassembled with llama 2.84; four
+  also changed version: librombios and libpe (3.0.0.87, then 3.0.0.88),
+  libmml2d (2.27, still with lines and ovals, then 2.28), and libsynth
+  (1.43 built on 15 October, then rebuilt on 10 December).
+- **Six headers** (`bios.h`, `mediaio.h`, `mml2d.h`, `mpe.h`,
+  `sysinfo.h`, `sys/ioctl.h`), with Release 2 adding the low-level file
+  calls and TV output types.
+- No `libsprite`, no `experimental` UI framework; the `Video/safearea`
+  sample that Release 2 removed is still there.
 
 ### Release 2 (19 December 2001)
 
 The second public SDK: Windows 2000 only, for the Samsung DVD-N501 with
-firmware 51 or later. Compared with Release 1 it added the `experimental`
+firmware 51 or later. Compared with Release 1 (above) it added the `experimental`
 UI framework, `libsprite.a` (with the Chomp and VMBalls4 samples),
 16/8/4-bit `libterm.a`, CreateNuonCD 1.08, and llama 2.84, with every
 library reassembled by it. librombios and libpe went to 3.0.0.88 and
@@ -182,16 +201,17 @@ from a fresh Release 2 install (`2170aa4`), then adds:
   making `NUON.CD` and blessing discs.
 
 nuon-sdk-decomp uses it for the SDK tools (both builds), and keeps
-reference trees of Release 2 and 0.86.2 to compare against.
+reference trees of Release 2, Release 1 and 0.86.2 to compare against.
 
 ## Where the copies come from
 
 | Copy | Contents | Where |
 |---|---|---|
 | `NUON_Tech_Data.zip` | 0.86.2 SDK, installers, docs, Composer Kit, hardware docs | [thehelper.net forum thread](https://www.thehelper.net/threads/you-want-this-nuon-official-sdk-nuon-schematics-nuon-manuals-and-more.24167/) (Google Drive link) |
-| `sdk2.zip` | Release 2 InstallShield package | archive.org |
+| `NUON_SDK.exe` | Release 1 InstallShield package (sha256 `af4a7a69b751a112…`) | a copy of the original installer |
+| `sdk2.zip` | Release 2 InstallShield package (`NUON_SDK2.exe`) | archive.org |
 | cubanismo/nuon-sdk | Release 2 + 0.86.2 Linux tools + community additions | [GitHub](https://github.com/cubanismo/nuon-sdk) |
 
-**Wanted:** any copy of an SDK before 0.86.2, of the May 2001 build, or of
-Release 1. Even just a `bin` folder would tell us which compiler built the
-early games.
+**Wanted:** any copy of an SDK before 0.86.2, or of the May 2001 build.
+Even just a `bin` folder would tell us which compiler built the early
+games.

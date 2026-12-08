@@ -2,7 +2,8 @@
 
 For each SDK library: the source nuon-sdk-decomp rebuilds it from, the
 tools, and how much of it comes out byte for byte. The targets are
-**Release 2** (whose libraries we compare against member by member) and
+**Release 2** and **Release 1** (whose libraries we compare against member by
+member) and
 the **May 2001 build** (which we can only compare against what the games
 linked).
 
@@ -73,6 +74,20 @@ and process ID of the build, which can't be reproduced.
 The current numbers are always in
 [`docs/status.md`](https://github.com/jim-edwards/nuon-sdk-decomp/blob/main/docs/status.md)
 (`make status`).
+
+## Release 1, library by library
+
+Release 1 shares Release 2's compilers and much of its library code, so
+the same sources rebuild it, with its own llama 2.83 in place of 2.84
+(`make status-release1`, written to
+[`docs/status-release1.md`](https://github.com/jim-edwards/nuon-sdk-decomp/blob/main/docs/status-release1.md)):
+
+| Libraries | Against Release 1 | Why |
+|---|---|---|
+| libc, libm, libgcc, libio, libiostream, libstdc++, libm3dl, start-up objects | same as Release 2 | the same files |
+| libjpeg, libmgl, libpe's and libsynth's assembly | 🟩 every member with source | reassembled with llama 2.83, which the sources reproduce |
+| librombios | 🟩 6 of 6 | `src/librombios-release1`: version 3.0.0.87, and its `hooks.s` with the `biostb2` table Release 2 replaced with `__CompatibilityMode` |
+| libmml2d, libmltxt, libmml3d, libmutil | 🟨 all but 11 members | Release 1 shipped newer source than it built its libraries from: the line numbers in `assert` calls and the copyright years in the version strings differ |
 
 ## The May 2001 build, through Space Invaders XL
 
