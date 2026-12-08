@@ -60,7 +60,7 @@ encodes differently and the source writes as raw words.
 | libm3dl | 42 | 🟨 34 | `src/libm3dl` (assembly from disassembly), version | 5 C members (compiler from 2000), 3 without source |
 | libnise | 4 | 🟨 1 | `src/libnise` (decompiled) | NISElib: 46 of 47 functions, 2 without source |
 | libmltxt | 19 | 🟨 4 | VM Labs' source | 15 without source |
-| crt0.o etc. | — | ⬜ | — | `crtcore.s`, `patch.s`, `c_patches.c` not written yet |
+| crt0, gcrt0, crt0p, gcrt0p | 4 | 🟩 4 | `src/crt/crt0.s`: assembly from the objects, one source for all four | `c_patches.c` is there as its compiled code, not yet C |
 | libpe | 17 | ⬜ 0 | — | no source |
 | libsynth | 6 | ⬜ 0 | — | no source |
 | libmovie, libterm, libsprite | 8 | ⬜ 0 | — | no source |
@@ -81,21 +81,21 @@ SDK built them:
 ```mermaid
 pie showData
     title Space Invaders XL's 139 objects
-    "Rebuilt from source (libraries)" : 103
+    "Rebuilt from source (libraries)" : 104
     "SDK archives (Release 2, 0.86.2)" : 5
-    "Game code, assembled from disassembly" : 25
+    "Game code, assembled from disassembly" : 24
     "Library code not yet rebuilt" : 6
 ```
 
 | Where they come from | Objects | Built with |
 |---|---:|---|
 | Rebuilt, 0.86.2 Linux tools | 82 | 46 of libc, 9 of libgcc, 23 of libm3dl (its assembly), 2 of libmutil, NISE's comm bus handler, `crtend` |
-| Rebuilt, May 2001 emulation | 13 | libc's `memset`, `bget`, `rand`, `fflush`, `findfp`, `fwalk`, `locale`, `s_isinf`; libgcc's `_eh`, `_udivsi3`, `_adddf3`; librombios' `hooks` and `setvec` |
+| Rebuilt, May 2001 emulation | 14 | `crt0` (`src/crt-may2001`); libc's `memset`, `bget`, `rand`, `fflush`, `findfp`, `fwalk`, `locale`, `s_isinf`; libgcc's `_eh`, `_udivsi3`, `_adddf3`; librombios' `hooks` and `setvec` |
 | Rebuilt, Release 2 Windows tools | 2 | libc's `time` and `makebuf` |
 | Rebuilt, the game's own build | 6 | `vidset` (36-byte `VidDisplay`); the C++ runtime's `new`, `opnew`, `opdel`, `opvnew`, `opvdel` with setjmp exceptions |
 | Release 2's archives | 3 | libm3dl's C members |
 | 0.86.2's archives | 2 | `tinfo`, `tinfo2` |
-| Still from disassembly | 31 | 25 of the game's own; `vfprintf`, `vfiprintf`, `dtoa`, `mprec`, `exception`, NISElib |
+| Still from disassembly | 30 | 24 of the game's own; `vfprintf`, `vfiprintf`, `dtoa`, `mprec`, `exception`, NISElib |
 
 The six library objects left all need the real May 2001 compiler (register
 allocation, frame layout, delay slots, C++ destructors), except NISElib,
@@ -120,5 +120,5 @@ which waits on its last two functions.
    probably Iron Soldier 3's.
 2. **The egcs-based compiler** (SDK 0.84 or earlier): libm3dl's C, and
    perhaps the games' own code.
-3. **Source or decompilation** of libpe, libsynth, AGL and the `crt0`
-   patches, which no SDK shipped.
+3. **Source or decompilation** of libpe, libsynth and AGL, which no SDK
+   shipped, and `crt0`'s patches in C (`c_patches.c`, now assembly).
