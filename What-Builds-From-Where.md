@@ -56,14 +56,15 @@ encodes differently and the source writes as raw words.
 | crtend.o | 1 | 🟩 1 | `src/crt` | — |
 | libiostream | 57 | 🟩 56 | gcc 2.95.3 | `builtinbuf`: code identical, one symbol name ¹ |
 | libstdc++ | 74 | 🟩 71 | gcc 2.95.3 | `cstringi`, `builtinbuf`: one symbol name ¹; `strerror`: a longer message table |
-| libc, libc_p | 244 | 🟨 215 | newlib 1.7.0, VM Labs' C and assembly in `src/libc` | `vfprintf`, `vfiprintf`, 27 network and profiling stubs |
+| libc, libc_p | 244 | 🟨 240 | newlib 1.7.0, VM Labs' C and assembly in `src/libc` (with the file, socket and network calls) | `vfprintf`, `vfiprintf`, `gmon`, `profil2` |
 | libm3dl | 42 | 🟨 34 | `src/libm3dl` (assembly from disassembly), version | 5 C members (compiler from 2000), 3 without source |
 | libnise | 4 | 🟨 1 | `src/libnise` (decompiled) | NISElib: 46 of 47 functions, 2 without source |
 | libmltxt | 19 | 🟨 4 | VM Labs' source | 15 without source |
 | crt0, gcrt0, crt0p, gcrt0p | 4 | 🟩 4 | `src/crt/crt0.s`: assembly from the objects, one source for all four | `c_patches.c` is there as its compiled code, not yet C |
-| libpe | 17 | ⬜ 0 | — | no source |
-| libsynth | 6 | ⬜ 0 | — | no source |
-| libmovie, libterm, libsprite | 8 | ⬜ 0 | — | no source |
+| libpe | 17 | 🟨 3 | `src/libpe`: its assembly | 14 C members |
+| libsynth | 6 | 🟨 2 | `src/libsynth`: its assembly | 2 C members, the synth's MPE program, the wavetable |
+| libsprite | 5 | 🟨 1 | `src/libsprite`: comm handler; `queue.c` all but one function | 3 C members, the sprite MPE code |
+| libmovie, libterm | 3 | ⬜ 0 | — | no source (libterm's font is a bitmap) |
 | libAGL, libAGLEffects, libNuonAGL | 128 | ⬜ 0 | — | no source |
 
 ¹ gcc names the frame-information symbol of these files after the time
