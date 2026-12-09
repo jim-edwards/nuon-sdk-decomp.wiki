@@ -87,7 +87,7 @@ two tools:
 flowchart LR
     c["C source"] --> cc1["cc1 of 28 Mar 2001<br/>patched by <b>nuon-ccpatch.py</b><br/>(no *iorshft_li pattern,<br/>32-bit alignment, __nedf2)"]
     cc1 --> s["assembly"] --> fix["<b>fixup-may2001.py</b><br/>nop before rts,<br/>ld_w → ld_s + and"]
-    fix --> llama["llama 2.80"] --> o["object, compared<br/>with the game's"]
+    fix --> llama["llama 2.80<br/>patched to shorten<br/>as 2.74 did"] --> o["object, compared<br/>with the game's"]
 ```
 
 - `tools/nuon-ccpatch.py` makes a copy of the SDK whose `cc1` and
@@ -109,9 +109,13 @@ With both, the games' `findfp`, `fflush`, `fwalk`, `vfiprintf`, `time`,
 `makebuf`, libgcc's C++ `new` and `delete` operators and 44 of NISE 1.54's
 46 functions come out byte for byte. What's left
 (register allocation in `dtoa` and `mprec`, delay slots in `tinfo`) needs
-the real compiler; `vfprintf` differs only in two instructions its llama
-(2.74) packed as `add` where 2.80 packs `addm`, after 2.75 stopped the
-optimizer picking shorter forms that set flags.
+the real compiler. `vfprintf` also needed its llama (2.74): llama's
+optimizer turns an `add` it moves past a compare into an `addm`, which
+leaves the flags alone, and a later pass puts back shorter forms; since
+2.75 that pass only does so when the two have the same side effects, so
+2.80 keeps the `addm` where 2.74 wrote `add`. `nuon-ccpatch.py -f
+llama274` removes that one test (a `jne`) from llama 2.80, and `vfprintf`
+comes out byte for byte.
 
 Why "probably gcc 2.95.2": that compiler arrived in 0.85 beta and was
 replaced by 2.95.3 in 0.86; the games' `crt0` is from a CVS branch off the
@@ -139,7 +143,7 @@ have come from different builds.
 | 2.6.4 | 2000 | 0.832 | |
 | 2.6.8 | 2000 | 0.84 | first to pick the short `#n,<>#m,rk` forms of logical ops, and `#n,>>#-m` for add and sub |
 | 2.69 to 2.73 | 2001 | | `sub #N` for `add #-N`; `mvr`/`st_io` interchange |
-| 2.74 | 2001 | 0.85 beta | aligned common symbols |
+| 2.74 | 2001 | 0.85 beta | aligned common symbols; still shortens `addm` to `add` where that changes the flags (the May 2001 build's) |
 | ? | 2001 | May 2001 build | encodes `dec rc0` together with `addr #0,rx` |
 | 2.80 | 5 Jun 2001 | 0.86.2 | no more spurious "no effect" warnings |
 | 2.83 | 31 Aug 2001 | Release 1 (and its libraries) | |
