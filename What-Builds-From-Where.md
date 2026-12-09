@@ -60,13 +60,13 @@ encodes differently and the source writes as raw words.
 | libc, libc_p | 244 | 🟨 240 | newlib 1.7.0, VM Labs' C and assembly in `src/libc` (with the file, socket and network calls) | `vfprintf`, `vfiprintf`, `gmon`, `profil2` |
 | libm3dl | 42 | 🟨 34 | `src/libm3dl` (assembly from disassembly), version | 5 C members (compiler from 2000), 3 without source |
 | libnise | 4 | 🟨 1 | `src/libnise` (decompiled) | NISElib: 46 of 47 functions, 2 without source |
-| libmltxt | 19 | 🟨 4 | VM Labs' source | 15 without source |
+| libmltxt | 19 | 🟨 4 | VM Labs' source; T2K's `tsimem.c` started | the T2K font engine (14 members), built by a compiler we don't have (every call through a register) |
 | crt0, gcrt0, crt0p, gcrt0p | 4 | 🟩 4 | `src/crt/crt0.s`: assembly from the objects, one source for all four | `c_patches.c` is there as its compiled code, not yet C |
-| libpe | 17 | 🟨 3 | `src/libpe`: its assembly | 14 C members |
-| libsynth | 6 | 🟨 2 | `src/libsynth`: its assembly | 2 C members, the synth's MPE program, the wavetable |
-| libsprite | 5 | 🟨 1 | `src/libsprite`: comm handler; `queue.c` all but one function | 3 C members, the sprite MPE code |
-| libmovie, libterm | 3 | ⬜ 0 | — | no source (libterm's font is a bitmap) |
-| libAGL, libAGLEffects, libNuonAGL | 128 | ⬜ 0 | — | no source |
+| libpe | 17 | 🟨 4 | `src/libpe`: its assembly, `DVDEntity.cpp` (`-Os -fno-exceptions`), most of `ozBitStream.cpp` | 11 C++ members (no header: `dvd.h` reconstructs the classes); `TM` and the stream printers call through registers |
+| libsynth | 6 | 🟩 4 | `src/libsynth`: its assembly, `synthapi.c` and `audioapi1.c` (`-O`) | the synth's MPE program, and the object with the wavetable |
+| libsprite | 5 | 🟨 1 | `src/libsprite`: comm handler; `queue.c`; `tga2.c` 3 of 4 functions (`-Os`, a compiler with 32-bit alignment) | the sprite C and its MPE code |
+| libmovie, libterm | 3 | ⬜ 0 | first versions of `playClip.c`, `termemu.c` | register allocation still differs (libterm's font is a bitmap) |
+| libAGL, libAGLEffects, libNuonAGL | 128 | ⬜ 0 | `hsRefCnt.cpp` started (AlphaMask's AGL, C++, `-O2` with exceptions; headers in `include/impulse`) | about 2,400 functions |
 
 ¹ gcc names the frame-information symbol of these files after the time
 and process ID of the build, which can't be reproduced.
@@ -136,5 +136,5 @@ which waits on its last two functions.
    probably Iron Soldier 3's.
 2. **The egcs-based compiler** (SDK 0.84 or earlier): libm3dl's C, and
    perhaps the games' own code.
-3. **Source or decompilation** of libpe, libsynth and AGL, which no SDK
-   shipped, and `crt0`'s patches in C (`c_patches.c`, now assembly).
+3. **Source or decompilation** of the rest of libpe, AGL and T2K, which no
+   SDK shipped, and `crt0`'s patches in C (`c_patches.c`, now assembly).

@@ -75,7 +75,7 @@ kept its full symbol table.
 | Program | one `nuon.run`, 139 objects | a loader and 9 programs in `programs.dat` |
 | Symbols | complete, with debug information (1168 functions in 111 files) | none |
 | Rebuilds byte for byte | yes | yes, all 10 programs |
-| From libraries | 109 of 139 objects, 104 of them rebuilt from source | library functions identified by signature |
+| From libraries | 111 of 139 objects, 106 of them rebuilt from source | 328 objects across the ten programs, placed from their code and relocations (`nuon-libplace.py`); 1,596 of 1,626 library functions rebuild from source |
 | NISE 1.54 | 44 of 46 functions match our C | 44 of 46 |
 | Built | 3 to 5 May 2001 or later (`crt0`) | 18 May 2001 or later; disc labelled "5-21-01" |
 
