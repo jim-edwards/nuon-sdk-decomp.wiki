@@ -64,16 +64,19 @@ decide which compiler built a library or a game.
 | Saves `rz` in functions that call nothing | ? | no | no | no | **yes** |
 | Frame pointer move packed with the register save | ? | yes | yes | yes | **no** |
 | C++ exceptions (as libgcc was built) | ? | setjmp | setjmp | DWARF 2 | ? |
+| `BIGGEST_ALIGNMENT` (stack arrays, switch tables, doubles) | ? | **32 bits** | 128 | 128 | ? |
+| Library call for comparing doubles | ? | **`__nedf2` for all** | `__ltdf2`, `__eqdf2`… | `__ltdf2`, `__eqdf2`… | `__nedf2` for all |
 
 ¹ From Release 2's `doc/html/compiler.html`: the gcc-based compiler is the
 one that "combines shifts and logical operations (and adds) into one
 instruction" and "doesn't always put function addresses into registers".
 ² Seen in libm3dl 3.05's C members, compiled in 2000.
 
-Beyond these, the May 2001 build allocates registers differently, lays
-out some stack frames more tightly (`vfprintf`'s by 32 bytes), fills
+Beyond these, the May 2001 build allocates registers differently, fills
 branch delay slots from the fall-through path where ours fills them from
-the target, and emits C++ destructors differently.
+the target, and emits C++ destructors differently. (Its tighter stack
+frames, `vfprintf`'s 32 bytes smaller, turned out to be the 32-bit
+`BIGGEST_ALIGNMENT`.)
 
 ### The May 2001 compiler
 
@@ -82,7 +85,7 @@ two tools:
 
 ```mermaid
 flowchart LR
-    c["C source"] --> cc1["cc1 of 28 Mar 2001<br/>patched by <b>nuon-ccpatch.py</b><br/>(no *iorshft_li pattern)"]
+    c["C source"] --> cc1["cc1 of 28 Mar 2001<br/>patched by <b>nuon-ccpatch.py</b><br/>(no *iorshft_li pattern,<br/>32-bit alignment, __nedf2)"]
     cc1 --> s["assembly"] --> fix["<b>fixup-may2001.py</b><br/>nop before rts,<br/>ld_w → ld_s + and"]
     fix --> llama["llama 2.80"] --> o["object, compared<br/>with the game's"]
 ```
@@ -92,15 +95,23 @@ flowchart LR
   of its patterns (`-dp` prints them); the tool finds `recog`'s return of
   each one and sends it to `recog`'s failure path instead. Without
   `*iorshft_li` the compiler shifts and then ors, and schedules the code
-  around them the way the May 2001 compiler did.
+  around them the way the May 2001 compiler did. It also gives the Linux
+  compilers a `BIGGEST_ALIGNMENT` of 32 bits instead of 128 (82 instructions
+  where the 128 was compiled in, or constants derived from it, with
+  `MAX_FIXED_MODE_SIZE` back to gcc's 64), and names every double
+  comparison `__nedf2`.
 - `tools/fixup-may2001.py` edits the compiler's assembly: a `nop` before
   `rts` in leaf functions, and signed halfword loads as a word load into
   the address register masked into the destination, copying the address
   first if it's needed afterwards.
 
-With both, the games' `findfp`, `fflush`, `fwalk` and 44 of NISE 1.54's 46
-functions come out byte for byte. What's left (register allocation, frame
-layout, delay slots) needs the real compiler.
+With both, the games' `findfp`, `fflush`, `fwalk`, `vfiprintf`, `time`,
+`makebuf`, libgcc's C++ `new` and `delete` operators and all of NISE 1.54's
+functions that the games call come out byte for byte. What's left
+(register allocation in `dtoa` and `mprec`, delay slots in `tinfo`) needs
+the real compiler; `vfprintf` differs only in two instructions its llama
+(2.74) packed as `add` where 2.80 packs `addm`, after 2.75 stopped the
+optimizer picking shorter forms that set flags.
 
 Why "probably gcc 2.95.2": that compiler arrived in 0.85 beta and was
 replaced by 2.95.3 in 0.86; the games' `crt0` is from a CVS branch off the
