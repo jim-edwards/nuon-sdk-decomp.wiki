@@ -106,8 +106,8 @@ flowchart LR
   first if it's needed afterwards.
 
 With both, the games' `findfp`, `fflush`, `fwalk`, `vfiprintf`, `time`,
-`makebuf`, libgcc's C++ `new` and `delete` operators and all of NISE 1.54's
-functions that the games call come out byte for byte. What's left
+`makebuf`, libgcc's C++ `new` and `delete` operators and 44 of NISE 1.54's
+46 functions come out byte for byte. What's left
 (register allocation in `dtoa` and `mprec`, delay slots in `tinfo`) needs
 the real compiler; `vfprintf` differs only in two instructions its llama
 (2.74) packed as `add` where 2.80 packs `addm`, after 2.75 stopped the
