@@ -5,6 +5,7 @@
 - [Library versions](Library-Versions)
 - [Games](Games)
 - [What builds from where](What-Builds-From-Where)
+- [Signing keys](Signing-Keys)
 
 ---
 

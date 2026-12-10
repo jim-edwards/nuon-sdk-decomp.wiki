@@ -66,6 +66,7 @@ May 2001 games; see [What builds from where](What-Builds-From-Where).
 | [Library versions](Library-Versions) | Each library's version history across the releases |
 | [Games](Games) | Which SDK each commercial game was built with, and the evidence |
 | [What builds from where](What-Builds-From-Where) | For each library, the source it rebuilds from, the tools, and how much matches |
+| [Signing keys](Signing-Keys) | The three SDK OpenPGP keys, their public keys and checksums, what each signs, and the state of recovering the locked ones |
 
 ## Sources
 
