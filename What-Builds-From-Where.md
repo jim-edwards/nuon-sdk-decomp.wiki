@@ -38,56 +38,80 @@ compiler.
 
 ## Release 2, library by library
 
-"Members" are the objects in the archive. **match**: identical; **pad**:
-identical but for junk the VM Labs tools left in alignment padding;
-**flag**: identical but for one section flag, from instructions our llama
-encodes differently and the source writes as raw words.
+Every member of every library now has source. "Members" are the objects in
+the archive. **match**: identical; **pad**: identical but for junk the VM
+Labs tools left in alignment padding; **flag**: identical but for one
+section flag, from instructions our llama encodes differently and the
+source writes as raw words. "Identical file" is the whole archive, debugging
+information included (`make exact`, below).
 
-| Library | Members | Exact (match + pad + flag) | Source | Not yet |
-|---|---:|---|---|---|
-| libm, libm_p | 162 | 🟩 162 | newlib 1.7.0 | — |
-| libgcc | 77 | 🟩 77 | gcc 2.95.3, VM Labs' assembly (`src/libgcc/asm`), target headers (`src/libgcc/config`) | — |
-| libio | 49 | 🟩 49 | gcc 2.95.3 | — |
-| libmgl | 23 | 🟩 23 | VM Labs' source | — |
-| libjpeg | 47 | 🟩 47 | VM Labs' source | — |
-| libmml2d | 62 | 🟩 62 | VM Labs' source | — |
-| libmml3d | 11 | 🟩 11 | VM Labs' source | — |
-| libmutil | 15 | 🟩 15 | VM Labs' source | — |
-| librombios | 6 | 🟩 6 | `src/librombios` | — |
-| crtend.o | 1 | 🟩 1 | `src/crt` | — |
-| libiostream | 57 | 🟩 56 | gcc 2.95.3 | `builtinbuf`: code identical, one symbol name ¹ |
-| libstdc++ | 74 | 🟩 71 | gcc 2.95.3 | `cstringi`, `builtinbuf`: one symbol name ¹; `strerror`: a longer message table |
-| libc, libc_p | 244 | 🟨 240 | newlib 1.7.0, VM Labs' C and assembly in `src/libc` (with the file, socket and network calls) | `vfprintf`, `vfiprintf`, `gmon`, `profil2` |
-| libm3dl | 42 | 🟨 34 | `src/libm3dl` (assembly from disassembly), version | 5 C members (compiler from 2000), 3 without source |
-| libnise | 4 | 🟨 1 | `src/libnise` (decompiled) | NISElib: 46 of 47 functions, 2 without source |
-| libmltxt | 19 | 🟨 4 | VM Labs' source; T2K's `tsimem.c` started | the T2K font engine (14 members), built by a compiler we don't have (every call through a register) |
-| crt0, gcrt0, crt0p, gcrt0p | 4 | 🟩 4 | `src/crt/crt0.s`: assembly from the objects, one source for all four | `c_patches.c` is there as its compiled code, not yet C |
-| libpe | 17 | 🟨 4 | `src/libpe`: its assembly, `DVDEntity.cpp` (`-Os -fno-exceptions`), most of `ozBitStream.cpp` | 11 C++ members (no header: `dvd.h` reconstructs the classes); `TM` and the stream printers call through registers |
-| libsynth | 6 | 🟩 4 | `src/libsynth`: its assembly, `synthapi.c` and `audioapi1.c` (`-O`) | the synth's MPE program, and the object with the wavetable |
-| libsprite | 5 | 🟨 1 | `src/libsprite`: comm handler; `queue.c`; `tga2.c` 3 of 4 functions (`-Os`, a compiler with 32-bit alignment) | the sprite C and its MPE code |
-| libmovie, libterm | 3 | ⬜ 0 | first versions of `playClip.c`, `termemu.c` | register allocation still differs (libterm's font is a bitmap) |
-| libAGL, libAGLEffects, libNuonAGL | 128 | ⬜ 0 | `hsRefCnt.cpp` started (AlphaMask's AGL, C++, `-O2` with exceptions; headers in `include/impulse`) | about 2,400 functions |
-
-¹ gcc names the frame-information symbol of these files after the time
-and process ID of the build, which can't be reproduced.
+| Library | Members | Exact (match + pad + flag) | Identical file | Source | Not yet |
+|---|---:|---|---|---|---|
+| libm, libm_p | 162 | 🟩 162 | ✅ | newlib 1.7.0 | — |
+| libmgl | 23 | 🟩 23 | ✅ | VM Labs' source | — |
+| libjpeg | 47 | 🟩 47 | ✅ | VM Labs' source | — |
+| libmml2d | 62 | 🟩 62 | ✅ | VM Labs' source | — |
+| libmutil | 15 | 🟩 15 | ✅ | VM Labs' source | — |
+| crtend.o | 1 | 🟩 1 | ✅ | `src/crt` | — |
+| libgcc | 77 | 🟩 77 | 55 of 77 objects | gcc 2.95.3, VM Labs' assembly (`src/libgcc/asm`), target headers (`src/libgcc/config`) | the assembly's objects keep its named registers (`sdiv%Numer`) as symbols |
+| libio | 49 | 🟩 49 | 41 of 49 | gcc 2.95.3 | — |
+| libiostream | 57 | 🟩 57 | 47 of 57 | gcc 2.95.3 | — |
+| libstdc++ | 74 | 🟩 74 | 63 of 74 | gcc 2.95.3 | — |
+| libmml3d | 11 | 🟩 11 | 10 of 11 | VM Labs' source | — |
+| librombios | 6 | 🟩 6 | — | `src/librombios` | built with `-g` |
+| crt0, gcrt0, crt0p, gcrt0p | 4 | 🟩 4 | — | `src/crt/crt0.s`: one source for all four | `c_patches.c` is there as its compiled code, not yet C |
+| libc, libc_p | 244 | 🟩 243 | 230 of 244 | newlib 1.7.0, VM Labs' C and assembly in `src/libc` | `profil2` (an older compiler) |
+| libpe | 17 | 🟨 14 | — | `src/libpe`: its assembly and all its C++ (`dvd.h` reconstructs the classes, with the names their debugging information gives) | `TM`'s `operator=`, `tmVar`, three functions of `ESU_NV_PCK`; built with `-g` |
+| libsynth | 6 | 🟨 5 | — | `src/libsynth`: its assembly, `synthapi.c`, `audioapi1.c`, the General MIDI player | the synthesizer's MPE program (`synth.cof`) |
+| libsprite | 5 | 🟨 3 | — | `src/libsprite`: comm handler, `libsprite.c` (byte for byte), `queue.c`, `tga2.c` | `QInitMem`, `ReadTGA` (a compiler with 32-bit alignment) |
+| libm3dl | 42 | 🟨 34 | — | `src/libm3dl`: assembly from disassembly, and its C | 8 C members: a compiler from 2000 |
+| libnise | 4 | 🟨 3 | — | `src/libnise` (decompiled) | NISElib: 46 of 47 functions |
+| libAGLEffects | 17 | 🟨 11 | — | `src/libAGLEffects` (AlphaMask's AGL, C++) | 6 near misses (222 of 249 functions match) |
+| libAGL | 105 | 🟨 56 | — | `src/libAGL`, and T2K in `src/t2k` | 49 near misses (1,538 of 1,989 functions match) |
+| libNuonAGL | 6 | 🟨 1 | — | `src/libNuonAGL` | 5 near misses (98 of 138 functions match) |
+| libmltxt | 19 | 🟨 7 | — | VM Labs' source; T2K in `src/t2k` | T2K: a compiler we don't have (every call through a register) |
+| libmovie, libterm | 3 | 🟨 1 | — | `playClip.c`, `termemu.c`, libterm's font | register allocation still differs |
 
 The current numbers are always in
 [`docs/status.md`](https://github.com/jim-edwards/nuon-sdk-decomp/blob/main/docs/status.md)
-(`make status`).
+(`make status`) and
+[`docs/exact.md`](https://github.com/jim-edwards/nuon-sdk-decomp/blob/main/docs/exact.md)
+(`make exact`).
+
+### Identical files
+
+`make exact` puts each rebuilt library together as the SDK's archive and
+compares the files whole: debugging information, symbol tables and file
+headers too, which `make status` doesn't look at. A few bytes can't come
+from any build, so they are taken from your own SDK: the padding junk, the
+archive's member dates and modes, and, for an object built without `-g`,
+the name llama recorded for the file it assembled, which was the
+compiler's temporary file (`/tmp/cceLA2xM.s`), named at random. With those,
+seven files come out byte for byte the SDK's: libm, libm_p, libjpeg,
+libmgl, libmml2d, libmutil and `crtend.o`. What keeps the others apart is
+mostly debugging information: libpe, librombios and libsynth were built
+with `-g`, and VM Labs' assembly went through the C preprocessor with
+named registers.
 
 ## Release 1, library by library
 
 Release 1 shares Release 2's compilers and much of its library code, so
 the same sources rebuild it, with its own llama 2.83 in place of 2.84
 (`make status-release1`, written to
-[`docs/status-release1.md`](https://github.com/jim-edwards/nuon-sdk-decomp/blob/main/docs/status-release1.md)):
+[`docs/status-release1.md`](https://github.com/jim-edwards/nuon-sdk-decomp/blob/main/docs/status-release1.md)).
+Every Release 1 member has source too.
 
 | Libraries | Against Release 1 | Why |
 |---|---|---|
 | libc, libm, libgcc, libio, libiostream, libstdc++, libm3dl, start-up objects | same as Release 2 | the same files |
-| libjpeg, libmgl, libpe's and libsynth's assembly | 🟩 every member with source | reassembled with llama 2.83, which the sources reproduce |
+| libjpeg, libmgl, libpe, libAGLEffects, libNuonAGL, libnise, libterm, libmovie | as Release 2 | rebuilt for Release 1 from the same code |
 | librombios | 🟩 6 of 6 | `src/librombios-release1`: version 3.0.0.87, and its `hooks.s` with the `biostb2` table Release 2 replaced with `__CompatibilityMode` |
-| libmml2d, libmltxt, libmml3d, libmutil | 🟨 all but 11 members | Release 1 shipped newer source than it built its libraries from: the line numbers in `assert` calls and the copyright years in the version strings differ |
+| libmml2d, libmltxt, libmml3d, libmutil | 🟨 12 members more than Release 2 differ | Release 1 shipped newer source than it built its libraries from: the line numbers in `assert` calls and the copyright years in the version strings differ |
+| libAGL, libsynth | 🟨 10 and 1 members more than Release 2 differ | Release 1 built them separately (libsynth 1.43); not looked into yet |
+
+Release 1's headers come from a Windows installer, with CR LF line ends;
+the Linux tools, whose preprocessor can't take a backslash before a CR LF,
+are given a copy with LF.
 
 ## The May 2001 build, through Space Invaders XL
 
@@ -136,5 +160,6 @@ which waits on its last two functions.
    probably Iron Soldier 3's.
 2. **The egcs-based compiler** (SDK 0.84 or earlier): libm3dl's C, and
    perhaps the games' own code.
-3. **Source or decompilation** of the rest of libpe, AGL and T2K, which no
-   SDK shipped, and `crt0`'s patches in C (`c_patches.c`, now assembly).
+3. **The compiler T2K was built with** (every call through a register),
+   which would finish libmltxt's and AGL's copies of it, and `crt0`'s
+   patches in C (`c_patches.c`, now assembly).

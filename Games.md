@@ -83,6 +83,28 @@ Both programs' own code (Space Invaders XL's 22 C++ files, Iron Soldier
 3's game code) came from a compiler we don't have; see
 [Toolchains](Toolchains#the-game-developers-compiler).
 
+## Library code rebuilt from source
+
+`make games` (after `make exact`) scans each game for SDK library functions
+with the rebuilt Release 2 libraries as one more build. Of the library
+members each game uses, how many match a build in full:
+
+| Game | Members used | Best SDK build | Rebuilt from source |
+|---|---:|---:|---:|
+| Ballistic | 32 | 25 | 22 |
+| Freefall 3050 A.D. | 44 | 23 | 25 |
+| Iron Soldier 3 (loader) | 37 | 28 | 27 |
+| Crayon Shin-chan 3 (Korea) | 34 | 28 | 25 |
+| Merlin Racing | 54 | 46 | 39 |
+| Space Invaders XL | 90 | 78 | 68 |
+| Tempest 3000 | 27 | 11 | 12 |
+| The Next Tetris (Toshiba sampler) | 58 | 39 | 19 |
+
+The rebuilt libraries are Release 2's code, so they fall short where a
+game linked another version (the May 2001 build, or the older libmltxt
+and libmml2d the Next Tetris sampler has); the game repositories rebuild
+those versions with their own variants.
+
 ## Games not yet looked at
 
 Any NUON game not listed above. The quickest checks are the NISE version
