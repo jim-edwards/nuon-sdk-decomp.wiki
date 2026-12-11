@@ -67,8 +67,8 @@ information included (`make exact`, below).
 | libm3dl | 42 | 🟨 34 | — | `src/libm3dl`: assembly from disassembly, and its C | 8 C members: a compiler from 2000 |
 | libnise | 4 | 🟨 3 | — | `src/libnise` (decompiled) | NISElib: 46 of 47 functions |
 | libAGLEffects | 17 | 🟨 11 | — | `src/libAGLEffects` (AlphaMask's AGL, C++) | 6 near misses (222 of 249 functions match) |
-| libAGL | 105 | 🟨 56 | — | `src/libAGL`, and T2K in `src/t2k` | 49 near misses (1,538 of 1,989 functions match) |
-| libNuonAGL | 6 | 🟨 1 | — | `src/libNuonAGL` | 5 near misses (98 of 138 functions match) |
+| libAGL | 105 | 🟨 57 | — | `src/libAGL`, and T2K in `src/t2k` | 48 near misses (1,539 of 1,989 functions match) |
+| libNuonAGL | 6 | 🟨 3 | — | `src/libNuonAGL` | 3 near misses (101 of 138 functions match) |
 | libmltxt | 19 | 🟨 7 | — | VM Labs' source; T2K in `src/t2k` | T2K: a compiler we don't have (every call through a register) |
 | libmovie, libterm | 3 | 🟨 1 | — | `playClip.c`, `termemu.c`, libterm's font | register allocation still differs |
 
