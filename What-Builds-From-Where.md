@@ -158,7 +158,7 @@ which waits on its last two functions.
 1. **A copy of any SDK before 0.86.2**, especially the May 2001 build or
    0.85: its compiler would finish Space Invaders XL's libraries, and
    probably Iron Soldier 3's.
-2. **The egcs-based compiler** (SDK 0.84 or earlier): libm3dl's C, and
+2. **The egcs-based `mgcc`** (SDK 0.84 or earlier): libm3dl's C, and
    perhaps the games' own code.
 3. **The compiler T2K was built with** (every call through a register),
    which would finish libmltxt's and AGL's copies of it, and `crt0`'s

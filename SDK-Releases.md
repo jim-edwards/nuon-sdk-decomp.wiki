@@ -54,8 +54,10 @@ gantt
 | **Release 2** | 19 Dec 2001 | public | **yes** | gcc 2.95.3 (`cc1` of 13 Aug 2001) | 2.84 | Windows 2000 only; Samsung DVD-N501 firmware 51+; `libsprite`; AGL replaces Impulse |
 
 The compiler column for 0.82 to 0.84 is inferred: 0.85 beta's notes
-introduce gcc 2.95.2, and Release 2's `compiler.html` describes the gcc
-compiler as replacing an egcs-based one.
+introduce gcc 2.95.2, and Release 2's `compiler.html` says the compiler
+"is now based on gcc 2.95.3 rather than on egcs". These are all versions
+of one `mgcc`, VM Labs' port of GCC, which followed egcs until egcs became
+mainline GCC with 2.95 (see [Toolchains](Toolchains#compiler-lineage)).
 
 "Internal" releases went to VM Labs' licensed developers under NDA; the
 pages say "For VM Labs internal use only". The public releases were for
@@ -80,7 +82,7 @@ first designed for a ROM-based BIOS running on MPE 3.
 
 ### 0.82 to 0.84 (October to December 2000)
 
-The last releases with the egcs-based compiler. They are well documented in
+The last releases with the egcs-based `mgcc`. They are well documented in
 `LibraryUpdates*.html` and `ReleaseChanges*.html`; see
 [Library versions](Library-Versions) for what changed in each library. The
 assembler moved quickly: llama 2.59 (0.82), 2.6.4 (0.832), 2.6.8 (0.84).
@@ -90,7 +92,7 @@ was assembled before 0.84.
 
 ### 0.85 beta and 0.85 (February and March 2001)
 
-**0.85 beta** switched the compiler to gcc 2.95.2 (adding `collect2` as the
+**0.85 beta** moved `mgcc` up to gcc 2.95.2 (adding `collect2` as the
 linker driver), with llama 2.74 and linker 2.9.10. newlib became "nuon
 version 10": rebuilt with gcc 2.95.2, faster `memcpy`/`memmove`/`bcopy`,
 and the `_VidNotchFilter` call. `libbios.a` (replaced by `librombios.a`)

@@ -8,15 +8,27 @@ to tell their output apart.
 
 ## Compiler lineage
 
+GCC was VM Labs' only compiler. According to one of their developers,
+the port started from GCC 2.6.3 or a 2.7 release, followed the egcs fork,
+and stayed on that line when egcs became mainline GCC with 2.95. (VM Labs
+looked at LCC early on but never built anything with it.) So every `mgcc`
+below is the same port, moved up to a newer GCC from time to time. When
+Release 2's `compiler.html` says the compiler "is now based on gcc 2.95.3
+rather than on egcs", it is describing one of those upgrades. The versions
+still generate recognisably different code, which is what this page uses
+to tell them apart.
+
 ```mermaid
 flowchart TD
-    egcs["<b>egcs-based mgcc</b><br/>1998? to SDK 0.84 (Dec 2000)<br/><i>no copy</i>"]
+    g27["<b>mgcc on gcc 2.6.3 or 2.7</b><br/>the first port<br/><i>no copy</i>"]
+    egcs["<b>mgcc on egcs</b><br/>to SDK 0.84 (Dec 2000)<br/><i>no copy</i>"]
     g952["<b>gcc 2.95.2 mgcc</b><br/>SDK 0.85 beta and 0.85<br/>(Feb to Mar 2001)<br/><i>no copy</i>"]
     may["<b>May 2001 build</b><br/>built the C library and NISE<br/>in Space Invaders XL and Iron Soldier 3<br/><i>no copy: emulated</i>"]
     lin["<b>gcc 2.95.3, Linux</b><br/>cc1 of 28 Mar 2001<br/>SDK 0.86.2"]
     win1["<b>gcc 2.95.3, Windows</b><br/>cc1 of 29 Mar 2001<br/>SDK 0.86.2"]
     win2["<b>gcc 2.95.3, Windows</b><br/>cc1 of 13 Aug 2001<br/>Release 2"]
     dev["<b>Game developers' compiler</b><br/>Space Invaders XL's and Iron Soldier 3's own code<br/><i>no copy</i>"]
+    g27 --> egcs
     egcs --> g952
     g952 -. probably .-> may
     g952 --> lin
@@ -27,7 +39,7 @@ flowchart TD
     classDef have fill:#dafbe1,stroke:#1a7f37,color:#1f2328
     classDef missing fill:#fff8c5,stroke:#bf8700,color:#1f2328
     class lin,win1,win2 have
-    class egcs,g952,may,dev missing
+    class g27,egcs,g952,may,dev missing
 ```
 
 Green: we have it. Yellow: known only from documents or from code it
@@ -67,9 +79,10 @@ decide which compiler built a library or a game.
 | `BIGGEST_ALIGNMENT` (stack arrays, switch tables, doubles) | ? | **32 bits** | 128 | 128 | ? |
 | Library call for comparing doubles | ? | **`__nedf2` for all** | `__ltdf2`, `__eqdf2`… | `__ltdf2`, `__eqdf2`… | `__nedf2` for all |
 
-¹ From Release 2's `doc/html/compiler.html`: the gcc-based compiler is the
-one that "combines shifts and logical operations (and adds) into one
-instruction" and "doesn't always put function addresses into registers".
+¹ From Release 2's `doc/html/compiler.html`, on moving to gcc 2.95.3:
+"Shifts and logical operations (and adds) are now combined by the compiler
+into one instruction (where possible). Also, the new mgcc doesn't always
+put function addresses into registers".
 ² Seen in libm3dl 3.05's C members, compiled in 2000.
 
 Beyond these, the May 2001 build allocates registers differently, fills
@@ -129,7 +142,7 @@ Space Invaders XL's own C++ (22 files, built on Windows) and Iron Soldier
 3's game code save `rz` even in functions that call nothing, write the
 frame-pointer move as a separate instruction, and don't fold shifts into
 adds. None of our compilers does any of these, with any options we tried.
-The missing shift folding suggests the egcs-based compiler. But Space
+The missing shift folding suggests the egcs-based `mgcc`. But Space
 Invaders XL's own build of libmutil's `vidset.c` matches the August 2001
 Windows compiler (with the May 2001 fixups), so the C and the C++ may
 have come from different builds.

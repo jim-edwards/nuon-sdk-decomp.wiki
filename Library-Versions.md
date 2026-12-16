@@ -124,7 +124,7 @@ Miracle Designs' 3D library. Every release from 0.84 to Release 2 ships
 version 3.05 (the string says `[09.12.2000]`; VM Labs' notes read it as
 12 September 2000), and Release 2's file is 0.86.2's. Its assembly was
 built with a llama older than 0.84's, and its C with a compiler that
-calls functions through registers, as the egcs-based one did (see
+calls functions through registers, as the egcs-based `mgcc` did (see
 [Toolchains](Toolchains#telling-compilers-apart)). The source shipped with
 0.86.2 is the older 3.02.
 

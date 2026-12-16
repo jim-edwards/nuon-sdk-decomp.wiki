@@ -20,10 +20,11 @@ file, the page says so and gives the evidence.
   SDK in `NUON_Tech_Data.zip`, and **Release 1** and **Release 2**, which
   share their compilers and C runtime. Everything else is known from the
   release notes they carry, and from the games.
-- The compiler changed twice: an **egcs**-based `mgcc` until SDK 0.84
-  (December 2000), **gcc 2.95.2** from 0.85 beta (February 2001), and
-  **gcc 2.95.3** from 0.86. Each generates recognisably different code,
-  which is how we tell which SDK built a game.
+- `mgcc` was always VM Labs' port of GCC, moved up through GCC's
+  versions: from 2.6.3 or 2.7, along the **egcs** line until SDK 0.84
+  (December 2000), then **gcc 2.95.2** from 0.85 beta (February 2001) and
+  **gcc 2.95.3** from 0.86. Each version generates recognisably different
+  code, which is how we tell which SDK built a game.
 - Space Invaders XL and Iron Soldier 3 were built with an SDK from
   **May 2001** that we don't have: between 0.85 and 0.86.2.
 
