@@ -151,27 +151,22 @@ Space Invaders XL's own C++ (22 files, built on Windows) and Iron Soldier
 The egcs-based compiler of the February 2000 SDK does all three, and
 calls functions through registers as Space Invaders XL's code does.
 Space Invaders XL's empty functions have exactly its prologue and
-epilogue. Two of its functions come out byte for byte at `-O2` from short
-reconstructions, assembled with its llama 2.51:
-- `MSNPicList::Texture`, `return &m_pTextures[Idx];`, which every 2001
-  compiler builds 4 bytes short;
-- `bit_GetColor` (`Bit.cpp`):
+epilogue, and its code comes out of it byte for byte: 7 of the game's 22
+C++ files so far (`MSMemP`, `MSNPicLs`, `global`, `Lscr`, `Repeat`, `Bit`,
+`File`) compile, with this `cc1plus` and its llama 2.51, into objects
+identical to the game's, strings, virtual function tables and data
+included, and the game links them (its repository's `src/cpp`).
+`MSNPicList::Texture`, `return &m_pTextures[Idx];`, which every 2001
+compiler builds 4 bytes short, was the first.
 
-```c
-extern unsigned long *bit_Color;
-unsigned char bit_GetColor(short x, short y)
-{
-	unsigned long col;
-	col = (unsigned long)bit_Color + y * 240 + x;
-	return *(unsigned char *)col;
-}
-```
-
-A longer function from the same file, `bit_DrawBoxC`, comes out with the
-same instructions but registers allocated differently, which may be our
-reconstruction of its source rather than the compiler. So the games'
-developers used this compiler, or another build of egcs `mgcc` close to
-it.
+The game was compiled at `-O3`. The debugging information keeps each
+function's source line numbers, and in every object the functions are in
+the reverse of their order in the source, except the large ones, which
+come first: g++ with `-finline-functions` saves each function small
+enough to inline (by the count of its first RTL instructions) and writes
+them out at the end, last first. Small functions defined earlier in a
+file are inlined into later ones (`MSNFont::WriteCenter` has
+`MSNFont::Write` and `MSNSurface::Draw` in it).
 
 Space Invaders XL's own build of libmutil's `vidset.c` matches the August
 2001 Windows compiler (with the May 2001 fixups), so its C and its C++ may
