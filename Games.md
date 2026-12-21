@@ -36,12 +36,12 @@ byte (see below).
 
 | Game | NISE | `crt0` tags | Library code matching our SDKs | Symbols | Likely SDK |
 |---|---|---|---|---|---|
-| Tempest 3000 | 1.4 | none | libmml2d: 2 of 13 members | stripped | before 0.84 |
-| Freefall 3050 A.D. | 1.41 | none | libmml2d 2 of 13, libmgl 0 of 2; a `Nov 20 2000` date string | stripped | before 0.84 |
-| Merlin Racing | 1.41 | none | libm3dl 35 of 38, libmutil 3 of 3 | stripped | before 0.84 |
-| Ballistic | 1.01 | none | libm3dl 18 of 21 | stripped, packed | before 0.85 |
-| Crayon Shin-chan 3 (Korea) | 1.02 | none | libm3dl 20 of 21 | stripped | before 0.85 |
-| The Next Tetris (Toshiba sampler) | — | none | libmltxt 10 of 10, libmml2d 0 of 7 | stripped | before 0.85 |
+| Tempest 3000 | 1.4 | none | February 2000's libc, libgcc, libm and libmutil; libmml2d 4 of 16 (February 2000), 2 of 13 (later) | stripped | before 0.84 |
+| Freefall 3050 A.D. | 1.41 | none | February 2000's libc, libgcc, libm, libmutil; its libmml2d 39 of 49, libjpeg 25 of 26, libmgl 10 of 17; a `Nov 20 2000` date string | stripped | before 0.84 |
+| Merlin Racing | 1.41 | none | February 2000's libgcc, libm, libmutil, most of its libc; libm3dl 35 of 38 (3.05) | stripped | before 0.84 |
+| Ballistic | 1.01 | none | February 2000's libgcc, libm, libmutil, most of its libc; libm3dl 18 of 21 (3.05) | stripped, packed | before 0.85 |
+| Crayon Shin-chan 3 (Korea) | 1.02 | none | February 2000's libgcc, libm, most of its libc; libm3dl 20 of 21 (3.05) | stripped | before 0.85 |
+| The Next Tetris (Toshiba sampler) | — | none | February 2000's libgcc and libm, most of its libc; libmltxt 10 of 10 (2.4), libmml2d 0 of 7 | stripped | before 0.85 |
 | Space Invaders XL | 1.54 | crtcore 1.24, c_patches 1.12.2.5, patch.s 1.24.2.6 | most of libc, libgcc, libm3dl, libmutil | **full** | May 2001 build |
 | Iron Soldier 3 | 1.54 | crtcore 1.24, c_patches 1.12.2.5, patch.s 1.27 | libc, libgcc, libm | stripped, packed | May 2001 build |
 
@@ -54,9 +54,12 @@ How to read it:
   1.41 predates that. 1.01 and 1.02 don't fit that sequence; they may come
   from a separate line of NISE releases.
 - **Library matches** count the library members a game uses whose code is
-  identical to 0.86.2's or Release 2's. Few matches mean an older library
-  (Tempest 3000's and Freefall's libmml2d is older than any we have);
-  libm3dl matches mostly because version 3.05 was unchanged from 0.84 on.
+  identical to one of our SDKs'. Every game before May 2001 links the C
+  runtime of the February 2000 SDK (newlib "nuon version 6" and egcs's
+  libgcc), which stayed the same until 0.85 beta rebuilt it with gcc
+  2.95.2. Freefall's graphics libraries are mostly February 2000's too;
+  Tempest 3000's libmml2d lies between 2.08 and 2.24; libm3dl matches
+  3.05 because it was unchanged from 0.84 on.
 
 "Packed" programs were put through `coffpack`, which merges everything into
 one section. The signature scan in nuon-sdk-decomp's
@@ -85,25 +88,26 @@ Both programs' own code (Space Invaders XL's 22 C++ files, Iron Soldier
 
 ## Library code rebuilt from source
 
-`make games` (after `make exact`) scans each game for SDK library functions
-with the rebuilt Release 2 libraries as one more build. Of the library
-members each game uses, how many match a build in full:
+`make games` (after `make exact`, and with the February 2000 SDK set up
+by `make ref FEB2000_ZIP=...`) scans each game for SDK library functions,
+with the Release 2 libraries rebuilt from source as one more build. Of the
+library members each game uses, how many match one build in full:
 
 | Game | Members used | Best SDK build | Rebuilt from source |
 |---|---:|---:|---:|
-| Ballistic | 32 | 25 | 22 |
-| Freefall 3050 A.D. | 44 | 23 | 25 |
-| Iron Soldier 3 (loader) | 37 | 28 | 27 |
-| Crayon Shin-chan 3 (Korea) | 34 | 28 | 25 |
-| Merlin Racing | 54 | 46 | 39 |
-| Space Invaders XL | 90 | 78 | 68 |
-| Tempest 3000 | 27 | 11 | 12 |
-| The Next Tetris (Toshiba sampler) | 58 | 39 | 19 |
+| Ballistic | 54 | 38 (February 2000) | 23 |
+| Freefall 3050 A.D. | 145 | 124 (February 2000) | 26 |
+| Iron Soldier 3 (loader) | 37 | 28 (Release 1) | 27 |
+| Crayon Shin-chan 3 (Korea) | 100 | 77 (February 2000) | 26 |
+| Merlin Racing | 102 | 67 (February 2000) | 40 |
+| Space Invaders XL | 90 | 76 (0.86.2) | 68 |
+| Tempest 3000 | 60 | 42 (February 2000) | 13 |
+| The Next Tetris (Toshiba sampler) | 132 | 99 (February 2000) | 20 |
 
-The rebuilt libraries are Release 2's code, so they fall short where a
-game linked another version (the May 2001 build, or the older libmltxt
-and libmml2d the Next Tetris sampler has); the game repositories rebuild
-those versions with their own variants.
+("Members used" counts libc's copy `libg` once.) The rebuilt libraries
+are Release 2's code, so they fall short where a game linked another
+version: the May 2001 build, or the libraries of 2000; the game
+repositories rebuild those versions with their own variants.
 
 ## Games not yet looked at
 

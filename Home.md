@@ -16,10 +16,16 @@ file, the page says so and gives the evidence.
   "Merlin") through **0.86.2 in June 2001**, then two public releases for
   homebrew developers: **Release 1 (29 October 2001)** and **Release 2
   (19 December 2001)**.
-- Three complete SDKs survive that we know of: **0.86.2**, the developer
-  SDK in `NUON_Tech_Data.zip`, and **Release 1** and **Release 2**, which
-  share their compilers and C runtime. Everything else is known from the
-  release notes they carry, and from the games.
+- Four complete SDKs survive that we know of:
+  - the SDK of **February 2000** (on archive.org since December 2026),
+    the only one with the egcs-based compiler, which built the games'
+    own code or was close to the one that did;
+  - **0.86.2**, the developer SDK in `NUON_Tech_Data.zip`;
+  - **Release 1** and **Release 2**, which share their compilers and C
+    runtime.
+
+  Everything else is known from the release notes they carry, and from
+  the games.
 - `mgcc` was always VM Labs' port of GCC, moved up through GCC's
   versions: from 2.6.3 or 2.7, along the **egcs** line until SDK 0.84
   (December 2000), then **gcc 2.95.2** from 0.85 beta (February 2001) and
@@ -34,21 +40,23 @@ file, the page says so and gives the evidence.
 
 ```mermaid
 flowchart LR
-    old["Up to 0.85<br/>1998 to Mar 2001<br/><i>notes only</i>"]
+    feb["February 2000<br/><b>have it</b>"]
+    old["0.82 to 0.85<br/>Oct 2000 to Mar 2001<br/><i>notes only</i>"]
     may["May 2001 build<br/><i>only inside games</i>"]
     dev["0.86.2<br/>14 Jun 2001<br/><b>have it</b>"]
     r1["Release 1<br/>29 Oct 2001<br/><b>have it</b>"]
     r2["Release 2<br/>19 Dec 2001<br/><b>have it</b>"]
     early(["Tempest 3000, Freefall 3050,<br/>Next Tetris, Merlin Racing,<br/>Ballistic, Crayon Shin-chan 3"])
     sixl(["Space Invaders XL,<br/>Iron Soldier 3"])
-    old --> may --> dev --> r1 --> r2
+    feb --> old --> may --> dev --> r1 --> r2
+    feb -. "C runtime" .-> early
     old -. built .-> early
     may -. built .-> sixl
 
     classDef have fill:#dafbe1,stroke:#1a7f37,color:#1f2328
     classDef missing fill:#fff8c5,stroke:#bf8700,color:#1f2328
     classDef game fill:#ddf4ff,stroke:#0969da,color:#1f2328
-    class dev,r1,r2 have
+    class feb,dev,r1,r2 have
     class old,may missing
     class early,sixl game
 ```
@@ -76,6 +84,10 @@ Everything here comes from files anyone can check:
 - **`NUON_Tech_Data.zip`** (the "Offical SDK" folder): SDK internal release
   0.86.2, with its Linux and Windows installers and VM Labs' release notes
   for 0.82 to 0.86.2.
+- **The SDK of February 2000**: `vmlabs.ZIP` of archive.org's
+  [vmlabsNuonSDK_2000.02.11](https://archive.org/details/vmlabsNuonSDK_2000.02.11),
+  an internal release with its libraries, library sources and Windows
+  tools.
 - **SDK Release 1**: its installer, `NUON_SDK.exe` (29 October 2001),
   unpacked with nuon-sdk-decomp's `tools/nuon-isx.py`.
 - **SDK Release 2** as installed in

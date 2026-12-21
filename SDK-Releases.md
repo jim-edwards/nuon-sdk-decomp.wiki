@@ -1,9 +1,9 @@
 # SDK releases
 
-Every NUON SDK release we know of, oldest first. Three survive as complete
-copies: **0.86.2**, **Release 1** and **Release 2**; the others are known
-from VM Labs' release notes (which the surviving SDKs carry in `doc/html`)
-and from the games built with them.
+Every NUON SDK release we know of, oldest first. Four survive as complete
+copies: the SDK of **February 2000**, **0.86.2**, **Release 1** and
+**Release 2**; the others are known from VM Labs' release notes (which the
+surviving SDKs carry in `doc/html`) and from the games built with them.
 
 ## Timeline
 
@@ -15,8 +15,8 @@ gantt
     section Merlin SDK
     Merlin SDK (15 Oct 1998)       :milestone, 1998-10-15, 0d
     Merlin SDK (2 Nov 1998)        :milestone, 1998-11-02, 0d
-    SDK readme (10 May 1999)       :milestone, 1999-05-10, 0d
     section Internal (egcs)
+    Feb 2000 (have it)             :active, milestone, 2000-02-18, 0d
     0.82                           :milestone, 2000-10-25, 0d
     0.831                          :milestone, 2000-12-01, 0d
     0.832                          :milestone, 2000-12-14, 0d
@@ -39,7 +39,7 @@ gantt
 | Release | Date | Kind | Copy | Compiler | llama | Highlights |
 |---|---|---|---|---|---|---|
 | Merlin SDK | 15 Oct 1998, 2 Nov 1998 | internal | — | ? | 2.03 | `libbios`; audio in `libmaud1`/`libmaud2`; first MGL |
-| (readme of 10 May 1999) | May 1999 | internal | — | ? | ? | ROM BIOS on MPE 3; configurable stack address |
+| **February 2000** | 18 Feb 2000 | internal | **yes** | egcs 1.1.1 `mgcc` (`cc1` of 9 Feb 2000) | 2.51 | ROM BIOS on MPE 3 (`-mrom`, `-mpe3`); configurable stack address; NISE 0.95; Tcl/Tk 8.1 included |
 | 0.80 | before 0.82 | internal | — | ? | ? | mentioned only as having the old BIOS for old-style joysticks |
 | 0.82 | 25 Oct 2000 | internal | notes | egcs `mgcc` | 2.59 | Impulse libraries; major mGL upgrade; debug stub and mload 4.9.0 |
 | 0.831 | 1 Dec 2000 | internal | notes | egcs `mgcc` | ? | BIOS libraries stop corrupting `r15`; 2k 2-way data cache; mml2d 2.21 |
@@ -53,7 +53,8 @@ gantt
 | **Release 1** | 29 Oct 2001 | public | **yes** | gcc 2.95.3 (`cc1` of 13 Aug 2001) | 2.83 | the first public SDK; Windows; CreateNuonCD 1.06; librombios 3.0.0.87, mml2d 2.27 |
 | **Release 2** | 19 Dec 2001 | public | **yes** | gcc 2.95.3 (`cc1` of 13 Aug 2001) | 2.84 | Windows 2000 only; Samsung DVD-N501 firmware 51+; `libsprite`; AGL replaces Impulse |
 
-The compiler column for 0.82 to 0.84 is inferred: 0.85 beta's notes
+The compiler column for 0.82 to 0.84 is inferred (the February 2000 SDK's
+is read from its `cc1`): 0.85 beta's notes
 introduce gcc 2.95.2, and Release 2's `compiler.html` says the compiler
 "is now based on gcc 2.95.3 rather than on egcs". These are all versions
 of one `mgcc`, VM Labs' port of GCC, which followed egcs until egcs became
@@ -77,8 +78,74 @@ after early 1999) lists releases of 15 October and 2 November 1998:
   `libmaud2.a` (PCM only, on MPE 0).
 - llama 2.03, a preliminary MGL (OpenGL-style 3D), the PuffinTK debugger.
 
-`doc/html/sdk_news.html` is the readme of a release of 10 May 1999, the
-first designed for a ROM-based BIOS running on MPE 3.
+Every readme from then on is headed "Readme Page for VM Labs SDK (May 10,
+1999)", including Release 2's (`doc/html/sdk_news.html`), so the heading
+was kept from a release of May 1999 we know nothing else about. What the
+readmes once credited to that date (a ROM-based BIOS on MPE 3, a stack
+address of your own) is new in the February 2000 release below.
+
+### February 2000
+
+The oldest SDK we have, and the only one from the egcs years. It turned
+up in December 2026 as archive.org's
+[vmlabsNuonSDK_2000.02.11](https://archive.org/details/vmlabsNuonSDK_2000.02.11):
+`vmlabs.ZIP` (29 MB, sha256 `0fc8e959…`), a `vmlabs` folder zipped on
+18 October 2000. Its readme is dated 18 February 2000, its newest files
+25 February 2000.
+
+What its readme calls new:
+
+- programs for a **ROM-based BIOS on MPE 3** (`mgcc -mrom -mpe3`), with a
+  flash update for the development system and a new debug stub;
+- a stack at an address of your own (`__stack_top`);
+- C and C++ headers "significantly revised";
+- the media access functions, "not 100% reliable" over Ethernet;
+- Tcl/Tk 8.1, which Puffin needs, included.
+
+It also admits that the release "was pushed out the door very, very
+quickly", that the caches are set up as 3K instruction and 3K data, and
+that some samples still assume the old setup.
+
+Its tools:
+
+- **Windows:** `mgcc` and `cc1`/`cc1plus` built from **egcs-2.91.60**
+  (egcs 1.1.1) on 9 February 2000, llama **2.51** (18 February 2000),
+  vmld **2.8.1**, Puffin and PuffinTK, XLISP.
+- **Linux:** llama, vmld, vmdump, vmstrip, coffdump, h2i and zcoff, but
+  no compiler (its makefiles name a `merlin-local-gcc` 2.8.0).
+
+Its libraries and their versions are on
+[Library versions](Library-Versions). The C runtime is newlib "nuon
+version 6". There are four builds of `libbios`:
+- 0.62 for MPE 0;
+- 0.62 for MPE 3 (`libbios3.a`);
+- 0.60 "reference" and "samsung" builds.
+
+There's also `librombios` 0.62 for the ROM BIOS. The audio libraries are
+the old `libmaud1` 1.04 and `libmaud2` 1.25, `libsynth` 1.2, and NISE
+0.95; there's also `libmpeg` and `libg2c`.
+
+`lib/src` has the source of:
+- the start-up code (`crtcore.s`);
+- libjpeg (IJG's `JPEG-6A.ZIP`);
+- libm3dl from August 1999, with its inner-loop programs;
+- libmgl, libmml2d (with libmltxt and the MRP library), libmml3d and
+  libmutil.
+
+Elsewhere in the folder:
+- `ROM Images` holds the flash images of the time: `aries-dvd.bin`,
+  `aries-fract.bin`, `boot8M.bin` and `gmidiRev1-4.sbi`, the General MIDI
+  wavetable;
+- `VTool` holds the synth's General MIDI instruments;
+- there are 3D Studio MAX plug-ins for M3DL and mGL, and the samples and
+  tutorials of the time.
+
+nuon-sdk-decomp uses it (`make ref FEB2000_ZIP=vmlabs.ZIP`):
+- for the game scan;
+- as the `feb2000` toolchain, whose compiler builds libm3dl 3.05's C byte
+  for byte. The same compiler, or one close to it, built Space Invaders
+  XL's own code: see
+  [Toolchains](Toolchains#the-game-developers-compiler).
 
 ### 0.82 to 0.84 (October to December 2000)
 

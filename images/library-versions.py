@@ -5,6 +5,7 @@ import html
 import sys
 
 COLS = [
+    ("Feb 2000", "18 Feb 2000", "have"),
     ("0.82", "25 Oct 2000", "notes"),
     ("0.831 / 0.832", "1-14 Dec 2000", "notes"),
     ("0.84", "19 Dec 2000", "notes"),
@@ -18,36 +19,36 @@ COLS = [
 # None: not known; "-": didn't exist; "*x": x, a change with no version
 ROWS = [
     ("Tools", None),
-    ("mgcc", ["egcs", "egcs", "egcs", "gcc 2.95.2", "gcc 2.95.2", "2.95.2 ?", "gcc 2.95.3", "gcc 2.95.3", "gcc 2.95.3"]),
-    ("llama", ["2.59", "2.6.4", "2.6.8", "2.74", None, None, "2.80", "2.83", "2.84"]),
-    ("vmld", [None, None, None, "2.9.10", None, None, "2.9.14", "2.9.15", "2.9.15"]),
+    ("mgcc", ["egcs 1.1.1", "egcs", "egcs", "egcs", "gcc 2.95.2", "gcc 2.95.2", "2.95.2 ?", "gcc 2.95.3", "gcc 2.95.3", "gcc 2.95.3"]),
+    ("llama", ["2.51", "2.59", "2.6.4", "2.6.8", "2.74", None, None, "2.80", "2.83", "2.84"]),
+    ("vmld", ["2.8.1", None, None, None, "2.9.10", None, None, "2.9.14", "2.9.15", "2.9.15"]),
     ("Runtime", None),
-    ("newlib 1.7.0", [None, "*file fix", None, "nuon 10", "nuon 11", None, "nuon 12", "nuon 13", "nuon 13"]),
-    ("libgcc", [None, None, None, "2.95.2", "2.95.2", "2.95.2 sjlj", "2.95.2 sjlj", "2.95.3 dwarf", "2.95.3 dwarf"]),
-    ("crt0 (crtcore)", [None, "*comm fix", "*nuon57 fix", None, "*CVS tags", "1.24", "1.24", "1.27", "1.27"]),
-    ("crt0 (c_patches)", [None, None, None, None, None, "1.12.2.5", "1.14", "1.21", "1.21"]),
-    ("crt0 (patch.s)", [None, None, None, None, None, "1.24.2.6", "1.31", "1.43", "1.43"]),
+    ("newlib 1.7.0", ["nuon 6", None, "*file fix", None, "nuon 10", "nuon 11", None, "nuon 12", "nuon 13", "nuon 13"]),
+    ("libgcc", ["egcs", None, None, None, "2.95.2", "2.95.2", "2.95.2 sjlj", "2.95.2 sjlj", "2.95.3 dwarf", "2.95.3 dwarf"]),
+    ("crt0 (crtcore)", [None, None, "*comm fix", "*nuon57 fix", None, "*CVS tags", "1.24", "1.24", "1.27", "1.27"]),
+    ("crt0 (c_patches)", ["-", None, None, None, None, None, "1.12.2.5", "1.14", "1.21", "1.21"]),
+    ("crt0 (patch.s)", ["-", None, None, None, None, None, "1.24.2.6", "1.31", "1.43", "1.43"]),
     ("Libraries", None),
-    ("libmutil", ["*changed", None, "1.27", "1.29", "1.29", None, "1.31", "1.31", "1.31"]),
-    ("libmml2d", ["*for mGL", "2.21", "2.22", "2.23", "2.24", None, "2.24", "2.27", "2.28"]),
-    ("libmml3d", [None, None, "1.09", "1.09", "1.09", None, "1.09", "1.10", "1.10"]),
-    ("libmltxt", ["*for mGL", "2.4", None, "2.4", "2.4", None, "2.4", "2.4", "2.4"]),
-    ("libmgl", ["*major", ".83", ".84", ".84", ".84", None, ".86", ".87", ".87"]),
-    ("libm3dl", [None, None, "3.05", "3.05", "3.05", "3.05", "3.05", "3.05", "3.05"]),
-    ("libnise", [None, None, "1.51", "1.51", "1.52", "1.54", "1.52", "1.552", "1.552"]),
-    ("librombios", [None, "*r15 fix", None, "1.03.15", "1.03.16", None, "1.04.00.86", "3.0.0.87", "3.0.0.88"]),
-    ("libpe", [None, "*r15 fix", None, None, "*HostPutString", None, "1.04.00.86", "< 3.0.0.88", "3.0.0.88"]),
-    ("libjpeg", [None, None, None, "6a", "6a", None, "6a", "6a", "6a"]),
-    ("libsynth", [None, None, None, "1.4", "1.4", None, "1.4", "1.43", "1.43"]),
-    ("Impulse / AGL", ["*new", None, None, "*glyph cache", None, None, "AlphaMask 2.2", "AGL 1.15", "AGL 1.15"]),
-    ("libmovie", [None, None, None, None, "*updated", None, "yes", "yes", "yes"]),
-    ("libsprite", ["-", "-", "-", "-", "-", "-", "-", "-", "new"]),
-    ("libbios", [None, "*r15 fix", None, "removed", "-", "-", "-", "-", "-"]),
+    ("libmutil", ["1.25", "*changed", None, "1.27", "1.29", "1.29", None, "1.31", "1.31", "1.31"]),
+    ("libmml2d", ["2.08", "*for mGL", "2.21", "2.22", "2.23", "2.24", None, "2.24", "2.27", "2.28"]),
+    ("libmml3d", ["1.08", None, None, "1.09", "1.09", "1.09", None, "1.09", "1.10", "1.10"]),
+    ("libmltxt", ["2.3", "*for mGL", "2.4", None, "2.4", "2.4", None, "2.4", "2.4", "2.4"]),
+    ("libmgl", [".72", "*major", ".83", ".84", ".84", ".84", None, ".86", ".87", ".87"]),
+    ("libm3dl", ["2.98", None, None, "3.05", "3.05", "3.05", "3.05", "3.05", "3.05", "3.05"]),
+    ("libnise", ["0.95", None, None, "1.51", "1.51", "1.52", "1.54", "1.52", "1.552", "1.552"]),
+    ("librombios", ["0.62", None, "*r15 fix", None, "1.03.15", "1.03.16", None, "1.04.00.86", "3.0.0.87", "3.0.0.88"]),
+    ("libpe", ["-", None, "*r15 fix", None, None, "*HostPutString", None, "1.04.00.86", "< 3.0.0.88", "3.0.0.88"]),
+    ("libjpeg", ["6a", None, None, None, "6a", "6a", None, "6a", "6a", "6a"]),
+    ("libsynth", ["1.2", None, None, None, "1.4", "1.4", None, "1.4", "1.43", "1.43"]),
+    ("Impulse / AGL", ["-", "*new", None, None, "*glyph cache", None, None, "AlphaMask 2.2", "AGL 1.15", "AGL 1.15"]),
+    ("libmovie", ["-", None, None, None, None, "*updated", None, "yes", "yes", "yes"]),
+    ("libsprite", ["-", "-", "-", "-", "-", "-", "-", "-", "-", "new"]),
+    ("libbios", ["0.62", None, "*r15 fix", None, "removed", "-", "-", "-", "-", "-"]),
     ("Headers", None),
-    ("VidDisplay", [None, None, None, None, None, "36 bytes", "40 bytes", "40 bytes", "40 bytes"]),
+    ("VidDisplay", [None, None, None, None, None, None, "36 bytes", "40 bytes", "40 bytes", "40 bytes"]),
 ]
 
-LABEL_W, COL_W, ROW_H, HEAD_H, PAD = 150, 118, 26, 64, 16
+LABEL_W, COL_W, ROW_H, HEAD_H, PAD = 150, 112, 26, 64, 16
 W = PAD * 2 + LABEL_W + COL_W * len(COLS)
 H = PAD * 2 + HEAD_H + ROW_H * len(ROWS) + 60
 

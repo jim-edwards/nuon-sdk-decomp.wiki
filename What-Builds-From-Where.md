@@ -64,7 +64,7 @@ information included (`make exact`, below).
 | libpe | 17 | 🟨 14 | — | `src/libpe`: its assembly and all its C++ (`dvd.h` reconstructs the classes, with the names their debugging information gives) | `TM`'s `operator=`, `tmVar`, three functions of `ESU_NV_PCK`; built with `-g` |
 | libsynth | 6 | 🟨 5 | — | `src/libsynth`: its assembly, `synthapi.c`, `audioapi1.c`, the General MIDI player | the synthesizer's MPE program (`synth.cof`) |
 | libsprite | 5 | 🟨 3 | — | `src/libsprite`: comm handler, `libsprite.c` (byte for byte), `queue.c`, `tga2.c` | `QInitMem`, `ReadTGA` (a compiler with 32-bit alignment) |
-| libm3dl | 42 | 🟨 34 | — | `src/libm3dl`: assembly from disassembly, and its C | 8 C members: a compiler from 2000 |
+| libm3dl | 42 | 🟨 38 | — | `src/libm3dl`: assembly from disassembly, and its C (built with the February 2000 SDK's compiler) | `ani`, `curve`, `setup`, `testcube`: written from the objects, not yet matching |
 | libnise | 4 | 🟨 3 | — | `src/libnise` (decompiled) | NISElib: 46 of 47 functions |
 | libAGLEffects | 17 | 🟨 11 | — | `src/libAGLEffects` (AlphaMask's AGL, C++) | 6 near misses (222 of 249 functions match) |
 | libAGL | 105 | 🟨 57 | — | `src/libAGL`, and T2K in `src/t2k` | 48 near misses (1,539 of 1,989 functions match) |
@@ -121,8 +121,8 @@ SDK built them:
 ```mermaid
 pie showData
     title Space Invaders XL's 139 objects
-    "Rebuilt from source (libraries)" : 104
-    "SDK archives (Release 2, 0.86.2)" : 5
+    "Rebuilt from source (libraries)" : 106
+    "SDK archives (Release 2, 0.86.2)" : 3
     "Game code, assembled from disassembly" : 24
     "Library code not yet rebuilt" : 6
 ```
@@ -133,7 +133,8 @@ pie showData
 | Rebuilt, May 2001 emulation | 14 | `crt0` (`src/crt-may2001`); libc's `memset`, `bget`, `rand`, `fflush`, `findfp`, `fwalk`, `locale`, `s_isinf`; libgcc's `_eh`, `_udivsi3`, `_adddf3`; librombios' `hooks` and `setvec` |
 | Rebuilt, Release 2 Windows tools | 2 | libc's `time` and `makebuf` |
 | Rebuilt, the game's own build | 6 | `vidset` (36-byte `VidDisplay`); the C++ runtime's `new`, `opnew`, `opdel`, `opvnew`, `opvdel` with setjmp exceptions |
-| Release 2's archives | 3 | libm3dl's C members |
+| Rebuilt, February 2000 Windows tools | 2 | libm3dl's `mbm` and `scrmode` |
+| Release 2's archives | 1 | libm3dl's `setup` |
 | 0.86.2's archives | 2 | `tinfo`, `tinfo2` |
 | Still from disassembly | 30 | 24 of the game's own; `vfprintf`, `vfiprintf`, `dtoa`, `mprec`, `exception`, NISElib |
 
@@ -155,11 +156,13 @@ which waits on its last two functions.
 
 ## What would help most
 
-1. **A copy of any SDK before 0.86.2**, especially the May 2001 build or
-   0.85: its compiler would finish Space Invaders XL's libraries, and
+1. **A copy of an SDK of 2001 before 0.86.2**, especially the May 2001
+   build or 0.85: its compiler would finish Space Invaders XL's libraries, and
    probably Iron Soldier 3's.
-2. **The egcs-based `mgcc`** (SDK 0.84 or earlier): libm3dl's C, and
-   perhaps the games' own code.
-3. **The compiler T2K was built with** (every call through a register),
+2. **A later egcs-based `mgcc`** (SDK 0.82 to 0.84): the February 2000
+   SDK's compiler builds libm3dl's C and one of Space Invaders XL's own
+   functions byte for byte; a later build would show which the games used.
+3. **The compiler T2K was built with** (every call through a register;
+   not the February 2000 compiler, which matches none of T2K),
    which would finish libmltxt's and AGL's copies of it, and `crt0`'s
    patches in C (`c_patches.c`, now assembly).
